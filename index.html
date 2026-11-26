@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050506">
+<title>Hallo LKM – hier ist Lasse</title>
+<style>
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Manrope'; src: url('fonts/manrope-latin-ext-wght-normal.woff2') format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+0100-02AF, U+0304, U+0308, U+0329, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-latin-300-normal.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+
+:root {
+  --bg: #050506;
+  --text: #ececef;
+  --text-2: #c4c4ca;
+  --muted: #8d8d94;
+  --line: #212125;
+  --card: linear-gradient(170deg, #1b1b1f, #0b0b0d);
+  --edge: inset 0 0 0 1px rgba(255, 255, 255, .07);
+  --edge-strong: inset 0 0 0 1px rgba(255, 255, 255, .13);
+  --sans: 'Manrope', Helvetica, Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --spring-soft: cubic-bezier(.3, 1.3, .6, 1);
+  --smooth: cubic-bezier(.2, .8, .2, 1);
+  --ok: #4fe0a6;
+  --hot: #ff7a59;
+  --cool: #6fb7ff;
+  --n8n: #ff6d8a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+body { overflow: hidden; }
+button, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+button { cursor: pointer; border: 0; background: none; }
+
+/* ---------- Hintergrund: Polarlicht ---------- */
+.bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg::before, .bg::after { content: ""; position: absolute; will-change: transform; transition: background 1.2s ease; }
+.bg::before {
+  inset: -25% -25% auto -25%; height: 95vh;
+  background:
+    radial-gradient(38% 42% at 22% 30%, var(--glow-a, rgba(120, 140, 255, .14)), transparent 70%),
+    radial-gradient(30% 36% at 78% 22%, rgba(255, 255, 255, .06), transparent 70%),
+    radial-gradient(34% 40% at 55% 70%, var(--glow-b, rgba(175, 125, 255, .09)), transparent 70%);
+  animation: aurora 26s ease-in-out infinite alternate;
+}
+.bg::after {
+  inset: auto -30% -30% -30%; height: 70vh;
+  background:
+    radial-gradient(40% 45% at 30% 60%, rgba(90, 200, 220, .06), transparent 70%),
+    radial-gradient(35% 40% at 75% 45%, var(--glow-a, rgba(140, 150, 255, .08)), transparent 70%);
+  animation: aurora2 34s ease-in-out infinite alternate;
+}
+@keyframes aurora { 50% { transform: translate3d(6%, 4%, 0) rotate(6deg) scale(1.08); } 100% { transform: translate3d(-5%, 7%, 0) rotate(-5deg) scale(1.04); } }
+@keyframes aurora2 { to { transform: translate3d(-8%, -6%, 0) scale(1.12); } }
+
+/* ---------- Fortschritt oben (wie Stories) ---------- */
+.bar { position: fixed; z-index: 20; top: 0; left: 0; right: 0; display: flex; gap: 6px; padding: max(14px, env(safe-area-inset-top)) 18px 0; }
+.seg { flex: 1; height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .14); overflow: hidden; cursor: pointer; position: relative; }
+.seg::before { content: ""; position: absolute; inset: -8px 0; }
+.seg i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #fff, #bfc3d6); border-radius: inherit; }
+.seg.done i { width: 100%; }
+
+.brand { position: fixed; z-index: 20; top: max(28px, calc(env(safe-area-inset-top) + 14px)); left: 18px; right: 18px; display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+
+/* ---------- Szenen ---------- */
+.story { position: relative; z-index: 1; height: 100%; }
+.scene {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 84px 24px 104px; text-align: center; overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; visibility: hidden; transform: scale(.97); filter: blur(6px);
+  transition: opacity .7s var(--smooth), transform .9s var(--spring-soft), filter .7s var(--smooth), visibility 0s .7s;
+}
+.scene.on { opacity: 1; visibility: visible; transform: none; filter: none; transition: opacity .7s var(--smooth), transform .9s var(--spring-soft), filter .7s var(--smooth), visibility 0s; }
+.scene.out { transform: scale(1.03); }
+.inner { width: min(1120px, 100%); margin: auto; }
+
+/* Einblend-Bausteine: starten, sobald die Szene aktiv wird */
+.a { opacity: 0; }
+.on .a { animation: var(--an, rise) .9s var(--spring) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: scale(.55); } 100% { opacity: 1; transform: none; } }
+@keyframes blurIn { from { opacity: 0; filter: blur(10px); letter-spacing: .08em; } to { opacity: 1; filter: none; } }
+@keyframes slideL { from { opacity: 0; transform: translateX(-34px); } to { opacity: 1; transform: none; } }
+
+.kicker { font: 400 12px/1 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.kicker b { font-weight: 400; color: var(--text-2); }
+h1, h2 { font-weight: 200; letter-spacing: -.035em; line-height: 1.02; }
+h1 { font-size: clamp(52px, 9vw, 128px); }
+h2 { font-size: clamp(32px, 5vw, 66px); }
+.grad {
+  background:
+    linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .9) 50%, transparent 65%) 0 0 / 260% 100% no-repeat,
+    var(--g, linear-gradient(180deg, #fff 20%, #6c6c73 100%));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  padding-bottom: .12em; margin-bottom: -.12em;
+  animation: sheen 7s ease-in-out 1.6s infinite;
+}
+@keyframes sheen { 0% { background-position: 160% 0, 0 0; } 45%, 100% { background-position: -60% 0, 0 0; } }
+.lead { font-size: clamp(17px, 1.6vw, 21px); font-weight: 300; line-height: 1.55; color: var(--text-2); max-width: 640px; margin: 22px auto 0; }
+.small { font: 300 12px/1.5 var(--mono); color: var(--muted); }
+
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+  background: rgba(255, 255, 255, .04); box-shadow: var(--edge-strong); font-size: 14px; color: var(--text-2);
+  --an: pop;
+}
+.chip svg { width: 15px; height: 15px; color: var(--c, #fff); filter: drop-shadow(0 0 6px var(--c, #fff)); }
+
+.card { background: var(--card); box-shadow: var(--edge); border-radius: 24px; position: relative; }
+
+/* ---------- Kugel (Elmo) ---------- */
+.orb { --s: 76px; position: relative; width: var(--s); height: var(--s); flex: none; }
+.orb__glow { position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .16), transparent 65%); animation: halo 4s ease-in-out infinite; }
+.orb__ring, .orb__ring2 {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .15) 60%, rgba(255, 255, 255, 0) 85%, rgba(255, 255, 255, .6));
+  -webkit-mask: radial-gradient(circle, transparent 64%, #000 65.5%, #000 68%, transparent 69.5%);
+  mask: radial-gradient(circle, transparent 64%, #000 65.5%, #000 68%, transparent 69.5%);
+  animation: spin 12s linear infinite;
+}
+.orb__ring2 { inset: 8%; background: conic-gradient(from 180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .4) 25%, rgba(255, 255, 255, 0) 50%, rgba(255, 255, 255, .2) 80%, rgba(255, 255, 255, 0)); animation-duration: 11s; animation-direction: reverse; }
+.orb__core {
+  position: absolute; inset: 24%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, #b9b9c0 25%, #4a4a51 62%, #121214);
+  box-shadow: 0 0 46px rgba(255, 255, 255, .3), 0 0 90px rgba(150, 165, 255, .2);
+  animation: pulse 4s ease-in-out infinite;
+}
+.orb--think .orb__core { animation-duration: 1.1s; }
+.orb--think .orb__ring, .orb--think .orb__ring2 { animation-duration: 2.2s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%, 100% { opacity: .85; transform: scale(1); } 50% { opacity: 1; transform: scale(1.07); } }
+@keyframes halo { 0%, 100% { transform: scale(.92); opacity: .6; } 50% { transform: scale(1.12); opacity: 1; } }
+
+/* ---------- Szene 1: Hallo ---------- */
+#s-hallo .orb { --s: 150px; margin: 0 auto 34px; }
+.on#s-hallo .orb { animation: orbIn 1.5s var(--spring) both; }
+@keyframes orbIn { 0% { opacity: 0; transform: scale(.2) translateY(40px); } 55% { opacity: 1; transform: scale(1.12); } 75% { opacity: 1; transform: scale(.95); } 100% { opacity: 1; transform: none; } }
+#s-hallo h1 { --an: blurIn; }
+.typed::after { content: "▍"; margin-left: 2px; color: var(--muted); animation: blink 1s steps(1) infinite; }
+.typed.fertig::after { display: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.ps { margin-top: 44px; display: inline-flex; gap: 10px; align-items: center; padding: 9px 14px; border-radius: 999px; box-shadow: var(--edge); font: 300 12px/1 var(--mono); color: var(--muted); }
+.ps svg { width: 14px; height: 14px; color: #ff8fb3; }
+
+/* ---------- Szene 3: SPS ---------- */
+.sps { margin: 38px auto 0; width: min(900px, 100%); padding: 22px; text-align: left; }
+.sps__head { display: flex; justify-content: space-between; font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.sps__net { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0 4px; align-items: center; }
+.io { display: grid; gap: 12px; }
+.io__row { display: flex; align-items: center; gap: 10px; font: 400 13px/1.2 var(--mono); color: var(--text-2); }
+.io__row.out { flex-direction: row-reverse; text-align: right; }
+.led { width: 14px; height: 14px; border-radius: 50%; background: #2a2a2f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); transition: background .2s, box-shadow .2s; flex: none; }
+.is1 .led, .led.is1 { background: var(--ok); box-shadow: 0 0 14px var(--ok), 0 0 2px #fff inset; }
+.io__adr { color: var(--muted); font-size: 11px; }
+.fup { display: flex; align-items: center; gap: 0; }
+.wire { width: 44px; height: 2px; background: #3a3a40; transition: background .2s, box-shadow .2s; }
+.wire.is1 { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
+.blk { min-width: 82px; padding: 12px 10px; border-radius: 10px; background: #111114; box-shadow: var(--edge-strong); text-align: center; font: 400 13px/1.3 var(--mono); transition: box-shadow .25s; }
+.blk.is1 { box-shadow: inset 0 0 0 1px var(--ok), 0 0 18px rgba(79, 224, 166, .25); }
+.blk small { display: block; color: var(--muted); font-size: 10px; margin-top: 4px; }
+.tbar { height: 4px; border-radius: 4px; background: #26262a; margin-top: 8px; overflow: hidden; }
+.tbar i { display: block; height: 100%; width: 0; background: var(--ok); }
+.belt { position: relative; height: 70px; margin-top: 26px; border-radius: 14px; background: repeating-linear-gradient(90deg, #17171b 0 18px, #121215 18px 36px); box-shadow: var(--edge); overflow: hidden; }
+.belt.run { animation: belt .6s linear infinite; }
+@keyframes belt { to { background-position: 36px 0; } }
+.box { position: absolute; top: 15px; left: -60px; width: 52px; height: 40px; border-radius: 6px; background: linear-gradient(160deg, #d7b98a, #9c7a4c); box-shadow: 0 6px 16px rgba(0, 0, 0, .5); }
+.beam { position: absolute; top: 0; bottom: 0; left: 72%; width: 2px; background: rgba(255, 90, 90, .35); box-shadow: 0 0 10px rgba(255, 90, 90, .4); }
+.beam.is1 { background: var(--ok); box-shadow: 0 0 14px var(--ok); }
+.lamp { width: 30px; height: 30px; border-radius: 50%; background: #26262b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); transition: all .25s; flex: none; }
+.lamp.is1 { background: radial-gradient(circle at 40% 35%, #fff, #ffd36b 40%, #ff9d2e); box-shadow: 0 0 26px #ffb347, 0 0 60px rgba(255, 179, 71, .5); }
+.sps__note { margin-top: 16px; font: 300 12px/1.5 var(--mono); color: var(--muted); }
+
+/* ---------- Szene 4: Elmo ---------- */
+.elmo { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; text-align: left; }
+.elmo .lead { margin-left: 0; }
+.elmo .chips { justify-content: flex-start; }
+.phone {
+  justify-self: center; width: 300px; height: 560px; border-radius: 44px; padding: 14px; position: relative;
+  background: linear-gradient(160deg, #2a2a30, #0c0c0e); box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 90px rgba(0, 0, 0, .6), 0 0 80px rgba(140, 150, 255, .12);
+  --an: pop;
+}
+.screen { height: 100%; border-radius: 32px; background: radial-gradient(120% 60% at 50% 0%, #1d1d21 0%, #0a0a0c 55%, #050506 100%); overflow: hidden; position: relative; padding: 46px 16px 16px; }
+.notch { position: absolute; top: 12px; left: 50%; width: 92px; height: 24px; margin-left: -46px; border-radius: 20px; background: #000; z-index: 3; }
+.p-greet { display: flex; align-items: center; gap: 12px; }
+.p-greet .orb { --s: 46px; }
+.p-greet b { display: block; font-weight: 300; font-size: 20px; letter-spacing: -.02em; }
+.p-greet span { font: 300 10px/1 var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.p-card { margin-top: 16px; padding: 14px; border-radius: 20px; background: linear-gradient(170deg, #1b1b1f, #0b0b0d); box-shadow: var(--edge); }
+.p-card h4 { font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; margin-bottom: 10px; background: linear-gradient(90deg, #9fb4ff, #c79bff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.p-ev { display: flex; gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--text-2); }
+.p-ev:first-of-type { border-top: 0; }
+.p-ev time { font: 300 11px/1 var(--mono); color: var(--muted); width: 38px; flex: none; }
+.p-ring { display: flex; gap: 12px; align-items: center; }
+.p-ring svg { width: 52px; height: 52px; transform: rotate(-90deg); }
+.p-ring circle { fill: none; stroke-width: 5; }
+.p-ring .tr { stroke: #26262a; }
+.p-ring .fg { stroke: url(#ringGrad); stroke-linecap: round; stroke-dasharray: 138; stroke-dashoffset: 138; }
+.on .p-ring .fg { transition: stroke-dashoffset 1.6s var(--smooth) 1.2s; stroke-dashoffset: 44; }
+.p-ring p { font-size: 13px; color: var(--text-2); line-height: 1.4; }
+.p-ring p b { font-weight: 500; color: var(--text); }
+.toasts { position: absolute; left: 10px; right: 10px; top: 40px; z-index: 4; display: grid; gap: 8px; }
+.toast {
+  display: flex; gap: 10px; padding: 11px 12px; border-radius: 18px; background: rgba(36, 36, 42, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 30px rgba(0, 0, 0, .45); font-size: 12px; line-height: 1.35; color: var(--text-2);
+  animation: toastIn .7s var(--spring) both;
+}
+.toast b { display: block; color: var(--text); font-weight: 500; font-size: 11px; margin-bottom: 2px; }
+.toast .ic { width: 28px; height: 28px; border-radius: 9px; flex: none; display: grid; place-items: center; background: linear-gradient(150deg, #3aa4ff, #2a6cff); }
+.toast .ic svg { width: 15px; height: 15px; color: #fff; }
+.toast.gone { animation: toastOut .45s var(--smooth) both; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-30px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(-16px) scale(.96); } }
+
+/* ---------- Szene 5: n8n ---------- */
+#s-n8n { justify-content: flex-start; }
+#s-n8n .inner { margin: 0 auto; }
+#s-n8n h2 { font-size: clamp(28px, 3.6vw, 50px); }
+.flow-wrap { margin: 14px auto 0; padding: 34px 40px 30px; overflow-x: auto; scrollbar-width: none; -webkit-mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
+.flow-wrap::-webkit-scrollbar { display: none; }
+.flow { position: relative; width: 100%; min-width: 720px; aspect-ratio: 1100 / 330; }
+.flow svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.edge { fill: none; stroke: #34343a; stroke-width: 2; transition: stroke .3s, opacity .4s; }
+.edge.lit { stroke: url(#flowGrad); stroke-dasharray: 7 7; animation: dash .5s linear infinite; filter: drop-shadow(0 0 4px rgba(255, 109, 138, .7)); }
+.edge.done { stroke: rgba(255, 140, 160, .65); }
+.edge.skip, .node.skip { opacity: .28; }
+@keyframes dash { to { stroke-dashoffset: -14; } }
+.edge-lbl { font: 400 10px var(--mono); fill: var(--muted); }
+.node { position: absolute; width: 7.4%; transform: translate(-50%, -50%); text-align: center; transition: opacity .4s; }
+.node__box {
+  position: relative; aspect-ratio: 1; border-radius: 22%; display: grid; place-items: center;
+  background: linear-gradient(160deg, #222228, #101013); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .14), 0 10px 24px rgba(0, 0, 0, .45);
+  transition: transform .5s var(--spring), box-shadow .3s;
+}
+.node__box svg { width: 44%; height: 44%; color: var(--ic, #d7d7de); }
+.node__box::before { content: ""; position: absolute; inset: -3px; border-radius: 24%; padding: 2px; background: conic-gradient(from var(--a, 0deg), transparent 0 50%, #ff6d8a 75%, #ffb36b 90%, transparent); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; }
+.node.run .node__box { transform: scale(1.1); box-shadow: inset 0 0 0 1.5px rgba(255, 109, 138, .6), 0 0 30px rgba(255, 109, 138, .35); }
+.node.run .node__box::before { opacity: 1; animation: ringSpin 1s linear infinite; }
+@property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes ringSpin { to { --a: 360deg; } }
+.node.ok .node__box { box-shadow: inset 0 0 0 1.5px rgba(79, 224, 166, .55), 0 0 18px rgba(79, 224, 166, .18); }
+.node.ok .node__box::after { content: "✓"; position: absolute; right: -7px; top: -7px; width: 20px; height: 20px; border-radius: 50%; background: var(--ok); color: #04130c; font: 700 12px/20px var(--sans); animation: pop .5s var(--spring) both; }
+.node.stop .node__box { box-shadow: inset 0 0 0 1.5px rgba(255, 122, 89, .7), 0 0 18px rgba(255, 122, 89, .3); }
+.node__lbl { position: absolute; left: 50%; top: 100%; width: 150%; margin-left: -75%; margin-top: 8px; font-size: 11.5px; line-height: 1.25; color: var(--text-2); }
+.node--trigger .node__box { border-radius: 40% 22% 22% 40%; }
+.node--ai .node__box { --ic: #ff9ab0; }
+
+.demo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 46px; text-align: left; }
+.panel { padding: 20px; }
+.panel h3 { font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; gap: 10px; }
+.status { display: inline-flex; align-items: center; gap: 7px; text-transform: none; letter-spacing: 0; font-size: 11px; }
+.status i { width: 8px; height: 8px; border-radius: 50%; background: #55555c; }
+.status.live i { background: var(--ok); box-shadow: 0 0 10px var(--ok); animation: pulse 2s infinite; }
+.status.rec i { background: var(--hot); }
+textarea {
+  width: 100%; min-height: 124px; resize: vertical; padding: 14px; border-radius: 16px; border: 0; outline: 0;
+  background: rgba(0, 0, 0, .35); box-shadow: var(--edge-strong); font-size: 15px; line-height: 1.5; font-weight: 300;
+}
+textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px rgba(255, 109, 138, .12); }
+.ex { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 16px; }
+.ex button { padding: 7px 12px; border-radius: 999px; font-size: 12.5px; color: var(--text-2); box-shadow: var(--edge-strong); transition: transform .4s var(--spring), background .2s; }
+.ex button:hover { background: rgba(255, 255, 255, .06); transform: translateY(-2px); }
+.ex button:active { transform: scale(.94); transition-duration: .1s; }
+.send {
+  width: 100%; padding: 15px 18px; border-radius: 16px; font-weight: 500; font-size: 15px; color: #fff;
+  background: linear-gradient(120deg, #ff6d8a, #ff9a6b 60%, #ffc36b); box-shadow: 0 10px 30px rgba(255, 109, 138, .3);
+  transition: transform .5s var(--spring), filter .2s, opacity .2s;
+}
+.send:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.send:active { transform: scale(.97); transition-duration: .1s; }
+.send:disabled { opacity: .45; cursor: default; transform: none; }
+.send.nudge { animation: nudge 2.2s var(--spring) infinite; }
+@keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-4px) scale(1.02); } 90% { transform: translateY(1px); } }
+.hint { margin-top: 10px; font: 300 11.5px/1.5 var(--mono); color: var(--muted); min-height: 17px; }
+
+.res { min-height: 280px; display: flex; flex-direction: column; }
+.res__empty { margin: auto; text-align: center; color: var(--muted); font-size: 14px; display: grid; gap: 14px; justify-items: center; }
+.res__empty .orb { --s: 64px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { padding: 6px 11px; border-radius: 999px; font: 400 12px/1 var(--mono); box-shadow: var(--edge-strong); color: var(--text-2); animation: pop .5s var(--spring) both; }
+.tag.hoch { color: #fff; background: linear-gradient(120deg, #ff5b5b, #ff8a4c); box-shadow: 0 0 18px rgba(255, 100, 80, .4); }
+.tag.normal { color: #04121f; background: linear-gradient(120deg, #6fb7ff, #9fd0ff); }
+.tag.niedrig { color: var(--text); background: #2b2b31; }
+.res__sum { margin-top: 14px; font-size: 16px; line-height: 1.5; font-weight: 400; animation: rise .6s var(--spring) both; }
+.res__act { margin-top: 10px; display: flex; gap: 8px; align-items: flex-start; font-size: 13px; color: var(--text-2); animation: rise .6s var(--spring) .1s both; }
+.res__act svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--ok); }
+.res__miss { margin-top: 10px; font-size: 13px; color: var(--muted); animation: rise .6s var(--spring) .2s both; }
+.res__miss b { color: var(--text-2); font-weight: 500; }
+.draft { margin-top: 14px; padding: 14px; border-radius: 16px; background: rgba(0, 0, 0, .35); box-shadow: var(--edge); font-size: 13.5px; line-height: 1.55; color: var(--text-2); white-space: pre-wrap; animation: rise .6s var(--spring) .25s both; }
+.draft__h { display: flex; justify-content: space-between; font: 400 10px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.res__foot { margin-top: auto; padding-top: 12px; font: 300 11px/1.4 var(--mono); color: var(--muted); }
+.next-hint { margin-top: 18px; font: 300 12px/1.5 var(--mono); color: var(--muted); }
+
+/* ---------- Szene 6: Mitbringen ---------- */
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 40px; }
+.fact { padding: 26px 22px; text-align: left; --an: pop; overflow: hidden; }
+.fact::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--sh, 0deg), transparent 0 55%, rgba(255, 255, 255, .5) 72%, rgba(255, 190, 110, .4) 80%, transparent 92%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: shSpin 9s linear infinite; }
+@property --sh { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes shSpin { to { --sh: 360deg; } }
+.fact .num { font-weight: 200; font-size: 54px; letter-spacing: -.04em; line-height: 1; background: linear-gradient(120deg, #ffd27a, #ff9a6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.fact .num small { font-size: 22px; letter-spacing: 0; }
+.fact p { margin-top: 10px; color: var(--text-2); font-size: 15px; line-height: 1.45; font-weight: 300; }
+
+/* ---------- Szene 7: Schluss ---------- */
+#s-ende .orb { --s: 110px; margin: 0 auto 30px; }
+.on#s-ende .orb { animation: orbIn 1.4s var(--spring) both; }
+.again { margin-top: 36px; padding: 12px 20px; border-radius: 999px; box-shadow: var(--edge-strong); font-size: 14px; color: var(--text-2); transition: transform .4s var(--spring), background .2s; }
+.again:hover { background: rgba(255, 255, 255, .06); transform: translateY(-2px); }
+.sign { margin-top: 28px; font-weight: 200; font-size: 28px; letter-spacing: -.02em; }
+
+/* ---------- Steuerung ---------- */
+.ctrl {
+  position: fixed; z-index: 20; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px;
+  background: rgba(20, 20, 24, .7); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--edge-strong), 0 14px 40px rgba(0, 0, 0, .5);
+}
+.ctrl button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); transition: transform .45s var(--spring), background .2s, color .2s; }
+.ctrl button:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.ctrl button:active { transform: scale(.88); transition-duration: .1s; }
+.ctrl svg { width: 18px; height: 18px; }
+.ctrl .count { font: 400 11px/1 var(--mono); color: var(--muted); padding: 0 8px; min-width: 46px; text-align: center; }
+.ctrl .play { background: rgba(255, 255, 255, .1); color: #fff; }
+
+@media (max-width: 860px) {
+  .scene { padding: 76px 18px 100px; justify-content: flex-start; }
+  .scene > .inner { margin-top: auto; margin-bottom: auto; }
+  .elmo { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+  .elmo .lead { margin-left: auto; }
+  .elmo .chips { justify-content: center; }
+  .phone { width: 260px; height: 470px; }
+  .demo { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr; }
+  .sps { padding: 16px; }
+  .sps__net { grid-template-columns: 1fr; gap: 14px; }
+  .fup { justify-content: center; }
+  .io__row.out { flex-direction: row; text-align: left; }
+  .wire { width: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="bg" id="bg"></div>
+
+<div class="bar" id="bar"></div>
+<div class="brand"><span>Lasse · Bewerbung</span><span id="sceneName"></span></div>
+
+<!-- Farbverläufe für SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ringGrad" x1="0" x2="1"><stop offset="0" stop-color="#9fb4ff"/><stop offset="1" stop-color="#c79bff"/></linearGradient>
+  </defs>
+</svg>
+
+<main class="story" id="story">
+
+  <!-- 1 · Hallo -->
+  <section class="scene" id="s-hallo" data-name="Hallo" data-dur="7500" data-glow="rgba(150,160,255,.16)">
+    <div class="inner">
+      <div class="orb a" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
+      <h1 class="a grad" style="--d:500ms">Hallo LKM.</h1>
+      <p class="lead a" style="--d:1100ms"><span class="typed" data-text="Ich bin Lasse. Statt eines Anschreibens habe ich euch etwas gebaut."></span></p>
+      <div class="ps a" style="--d:2600ms">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        Entdeckt hab ich euch übrigens auf Instagram.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Kurz zu mir -->
+  <section class="scene" id="s-ich" data-name="Kurz zu mir" data-dur="8000" data-glow="rgba(90,190,255,.15)">
+    <div class="inner">
+      <div class="kicker a"><b>01</b> · Kurz zu mir</div>
+      <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #8fd3ff 55%, #6f8bff)">Elektrotechnik-Student<br>aus Hennef.</h2>
+      <p class="lead a" style="--d:450ms">Ich mag es, wenn Dinge von allein laufen. Erst in der Automatisierungstechnik, inzwischen auch im Büro und im Alltag.</p>
+      <div class="chips">
+        <span class="chip a" style="--d:900ms; --c:#8fd3ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hennef (Sieg)</span>
+        <span class="chip a" style="--d:1050ms; --c:#9fb4ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Elektrotechnik · H-BRS</span>
+        <span class="chip a" style="--d:1200ms; --c:#4fe0a6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10h2v4h-2"/></svg>Fachabi E-Technik · Automatisierung</span>
+        <span class="chip a" style="--d:1350ms; --c:#ffc36b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>SPS · TIA Portal</span>
+        <span class="chip a" style="--d:1500ms; --c:#ff8fa8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h4l5-6M11.5 12l5 6"/></svg>n8n · JavaScript · KI-APIs</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · SPS -->
+  <section class="scene" id="s-sps" data-name="Woher ich komme" data-dur="11000" data-glow="rgba(79,224,166,.13)">
+    <div class="inner">
+      <div class="kicker a"><b>02</b> · Wo ich herkomme</div>
+      <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #8ff0c4 55%, #3fcf8e)">Eingang → Logik → Ausgang.</h2>
+      <p class="lead a" style="--d:400ms">In der SPS-Programmierung zerlegt man Abläufe in saubere Schritte. Genau so gehe ich an Büro-Prozesse heran.</p>
+
+      <div class="sps card a" style="--d:700ms" id="sps">
+        <div class="sps__head"><span>Netzwerk 1 · FUP</span><span id="spsCycle">Zyklus 0</span></div>
+        <div class="sps__net">
+          <div class="io">
+            <div class="io__row" id="in0"><span class="led"></span><span>Lichtschranke<br><span class="io__adr">%I0.0</span></span></div>
+            <div class="io__row is1" id="in1"><span class="led"></span><span>Freigabe<br><span class="io__adr">%I0.1</span></span></div>
+          </div>
+          <div class="fup">
+            <span class="wire" id="w1"></span>
+            <div class="blk" id="bAnd">&amp;<small>UND</small></div>
+            <span class="wire" id="w2"></span>
+            <div class="blk" id="bTon">TON<small>PT = T#2s</small><div class="tbar"><i id="tbar"></i></div></div>
+            <span class="wire" id="w3"></span>
+          </div>
+          <div class="io">
+            <div class="io__row out" id="out0"><span class="lamp" id="lamp"></span><span>Lampe „Paket da“<br><span class="io__adr">%Q0.0</span></span></div>
+          </div>
+        </div>
+        <div class="belt" id="belt"><div class="beam" id="beam"></div><div class="box" id="box"></div></div>
+        <p class="sps__note">Paket erreicht die Lichtschranke → Freigabe ist da → nach 2 s Verzögerung geht die Lampe an.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Elmo -->
+  <section class="scene" id="s-elmo" data-name="Nebenbei" data-dur="12000" data-glow="rgba(170,125,255,.16)">
+    <div class="inner elmo">
+      <div>
+        <div class="kicker a"><b>03</b> · Was ich nebenbei baue</div>
+        <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #b9a8ff 55%, #7f8cff)">Elmo – mein eigener KI-Assistent.</h2>
+        <p class="lead a" style="--d:400ms">Läuft rund um die Uhr, meldet sich per Telegram, kennt meinen Kalender und mein Studium und versteht Sprache. Komplett selbst gebaut, vom Server bis zum Design.</p>
+        <div class="chips">
+          <span class="chip a" style="--d:800ms; --c:#f6a04d">Cloudflare Workers + D1</span>
+          <span class="chip a" style="--d:920ms; --c:#5fb8ff">Telegram-Bot</span>
+          <span class="chip a" style="--d:1040ms; --c:#4fe0a6">Google Kalender &amp; Drive</span>
+          <span class="chip a" style="--d:1160ms; --c:#ff8fa8">Sprache rein &amp; raus</span>
+          <span class="chip a" style="--d:1280ms; --c:#c79bff">OpenAI · Claude</span>
+        </div>
+        <p class="small a" style="--d:1500ms; margin-top:22px">Die Daten im Handy sind Beispieldaten.</p>
+      </div>
+      <div class="phone a" style="--d:300ms">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="toasts" id="toasts"></div>
+          <div class="p-greet">
+            <div class="orb" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
+            <div><span>Donnerstag</span><b>Guten Morgen.</b></div>
+          </div>
+          <div class="p-card">
+            <h4>Heute</h4>
+            <div class="p-ev"><time>09:00</time>Vorlesung Mathe 1</div>
+            <div class="p-ev"><time>13:30</time>Lerngruppe Physik</div>
+            <div class="p-ev"><time>16:00</time>Arbeit</div>
+            <div class="p-ev"><time>19:00</time>Training · Push</div>
+          </div>
+          <div class="p-card p-ring">
+            <svg viewBox="0 0 52 52"><circle class="tr" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22"/></svg>
+            <p><b>Lernstand Mathe 1</b><br>Bereit für die Klausur: 68&nbsp;%</p>
+          </div>
+          <div class="p-card">
+            <h4>Wetter</h4>
+            <div class="p-ev" style="border:0;padding:0">Ab 15 Uhr Regen. Schirm einpacken.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · n8n -->
+  <section class="scene" id="s-n8n" data-name="Für euch" data-dur="0" data-glow="rgba(255,109,138,.15)">
+    <div class="inner">
+      <div class="kicker a"><b>04</b> · Für euch gebaut · n8n</div>
+      <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #ffb0c0 50%, #ff6d8a)">Ein Anfrage-Assistent für Handwerker.</h2>
+      <p class="lead a" style="--d:400ms; max-width:760px">Eine Kundenanfrage kommt rein. Die KI erkennt Gewerk und Dringlichkeit, schreibt einen Antwortentwurf, und bei einem Notfall wird sofort der Chef informiert. Das läuft gerade live auf meinem n8n.</p>
+
+      <div class="flow-wrap a" style="--d:700ms" id="flowWrap">
+        <div class="flow" id="flow">
+          <svg class="edges" viewBox="0 0 1100 330" preserveAspectRatio="none" id="edges">
+            <defs><linearGradient id="flowGrad" x1="0" x2="1"><stop offset="0" stop-color="#ff6d8a"/><stop offset="1" stop-color="#ffb36b"/></linearGradient></defs>
+          </svg>
+        </div>
+      </div>
+
+      <div class="demo">
+        <div class="card panel a" style="--d:900ms">
+          <h3><span>Kundenanfrage</span><span class="status" id="status"><i></i><span>Verbinde …</span></span></h3>
+          <textarea id="msg" maxlength="600" placeholder="Schreibt eine Anfrage, wie sie bei einem Handwerksbetrieb reinkommen könnte …"></textarea>
+          <div class="ex" id="examples">
+            <button data-t="Hallo, bei uns tropft seit gestern Wasser aus der Decke im Bad, das kommt wohl aus der Wohnung drüber. Was können wir tun? Familie Yilmaz, Bonner Str. 4">Wasser von oben</button>
+            <button data-t="Guten Tag, wir möchten im Frühjahr eine Wallbox für unser E-Auto installieren lassen. Machen Sie so etwas, und was brauchen Sie dafür von uns?">Wallbox</button>
+            <button data-t="Ihre Rechnung Nr. 2026-114 enthält die Anfahrt doppelt. Bitte prüfen und korrigieren. Gruß, M. Schneider">Rechnung</button>
+            <button data-t="Moin, könnten wir den Termin am Dienstag für die Heizungswartung auf nächste Woche verschieben? Am Dienstag bin ich leider doch nicht da.">Termin verschieben</button>
+          </div>
+          <button class="send" id="send">Live durch mein n8n schicken</button>
+          <p class="hint" id="hint"></p>
+        </div>
+        <div class="card panel res a" style="--d:1050ms" id="res">
+          <h3><span>Ergebnis</span><span id="resMode"></span></h3>
+          <div class="res__empty" id="resEmpty">
+            <div class="orb" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
+            <span>Hier erscheint, was der Workflow aus der Anfrage macht.</span>
+          </div>
+          <div id="resBody" hidden></div>
+        </div>
+      </div>
+      <p class="next-hint a" style="--d:1300ms">Probiert es gern selbst aus. Weiter geht es unten mit ›</p>
+    </div>
+  </section>
+
+  <!-- 6 · Was ich mitbringe -->
+  <section class="scene" id="s-mit" data-name="Was ich mitbringe" data-dur="8500" data-glow="rgba(255,180,100,.14)">
+    <div class="inner">
+      <div class="kicker a"><b>05</b> · Was ich mitbringe</div>
+      <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #ffd8a0 55%, #ff9a6b)">Werkstudent, ab sofort.</h2>
+      <div class="facts">
+        <div class="card fact a" style="--d:500ms"><div class="num"><span data-count="10">0</span><small> h</small></div><p>pro Woche, flexibel neben dem Studium, gern auch mal beim Kunden vor Ort.</p></div>
+        <div class="card fact a" style="--d:680ms"><div class="num">Hennef</div><p>Ich wohne um die Ecke. Kurze Wege, persönliches Kennenlernen jederzeit.</p></div>
+        <div class="card fact a" style="--d:860ms"><div class="num">n8n · KI</div><p>Workflows, KI-Agenten und Schnittstellen, dazu das Ablaufdenken aus der SPS-Welt.</p></div>
+      </div>
+      <p class="lead a" style="--d:1200ms">Ich lerne schnell, baue gern Dinge, die wirklich benutzt werden, und habe Lust, das bei euch im Team zu machen.</p>
+    </div>
+  </section>
+
+  <!-- 7 · Schluss -->
+  <section class="scene" id="s-ende" data-name="Kaffee?" data-dur="0" data-glow="rgba(150,160,255,.16)">
+    <div class="inner">
+      <div class="orb a" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
+      <h2 class="a grad" style="--d:400ms">Lust auf einen Kaffee in Hennef?</h2>
+      <p class="lead a" style="--d:700ms">Antwortet einfach auf meine Mail. Ich freue mich, von euch zu hören.</p>
+      <div class="sign a" style="--d:1000ms">Lasse</div>
+      <button class="again a" style="--d:1300ms" id="again">↺ Nochmal von vorn</button>
+    </div>
+  </section>
+</main>
+
+<nav class="ctrl" aria-label="Steuerung">
+  <button id="prev" aria-label="Zurück"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button id="play" class="play" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor" id="playIcon"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+  <span class="count" id="count">1 / 7</span>
+  <button id="next" aria-label="Weiter"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<script>
+(() => {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ======================= Story-Player ======================= */
+  const scenes = $$('.scene');
+  const bar = $('#bar');
+  scenes.forEach((s, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'seg'; seg.innerHTML = '<i></i>';
+    seg.addEventListener('click', () => go(i));
+    bar.appendChild(seg);
+  });
+  const segs = $$('.seg');
+
+  let cur = -1, playing = true, t0 = 0, elapsed = 0, raf = 0, token = 0;
+  const hooks = {};
+
+  function go(i) {
+    if (i < 0 || i >= scenes.length) return;
+    const old = scenes[cur];
+    if (old) { old.classList.remove('on'); hooks[old.id]?.leave?.(); }
+    cur = i; elapsed = 0; t0 = performance.now(); token++;
+    const s = scenes[cur];
+    // Animationen neu starten
+    $$('.a', s).forEach(el => { el.style.animation = 'none'; el.offsetWidth; el.style.animation = ''; });
+    s.scrollTop = 0;
+    s.classList.add('on');
+    segs.forEach((g, k) => { g.classList.toggle('done', k < cur); g.firstChild.style.width = k < cur ? '100%' : '0'; });
+    $('#count').textContent = `${cur + 1} / ${scenes.length}`;
+    $('#sceneName').textContent = s.dataset.name || '';
+    document.documentElement.style.setProperty('--glow-a', s.dataset.glow || 'rgba(120,140,255,.14)');
+    $('#bg').style.setProperty('--glow-a', s.dataset.glow);
+    hooks[s.id]?.enter?.(token);
+  }
+  function dur() { return +scenes[cur].dataset.dur || 0; }
+  function tick(now) {
+    raf = requestAnimationFrame(tick);
+    if (cur < 0) return;
+    const d = dur();
+    if (playing && d > 0) {
+      elapsed += now - t0;
+      segs[cur].firstChild.style.width = Math.min(100, elapsed / d * 100) + '%';
+      if (elapsed >= d && cur < scenes.length - 1) go(cur + 1);
+    }
+    t0 = now;
+  }
+  function setPlaying(p) {
+    playing = p;
+    $('#play').setAttribute('aria-label', p ? 'Pause' : 'Abspielen');
+    $('#playIcon').innerHTML = p
+      ? '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>'
+      : '<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/>';
+  }
+  $('#prev').onclick = () => go(cur - 1);
+  $('#next').onclick = () => go(cur + 1);
+  $('#play').onclick = () => setPlaying(!playing);
+  $('#again').onclick = () => { setPlaying(true); go(0); };
+  addEventListener('keydown', e => {
+    if (e.target.matches('textarea')) return;
+    if (e.key === 'ArrowRight') go(cur + 1);
+    else if (e.key === 'ArrowLeft') go(cur - 1);
+    else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
+  });
+  // Wischen am Handy
+  let sx = 0, sy = 0;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (e.target.closest('textarea, .flow-wrap, .ex')) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+  document.addEventListener('visibilitychange', () => { t0 = performance.now(); });
+
+  /* ======================= Szene 1: Tippen ======================= */
+  async function typeInto(el, text, speed, tk) {
+    el.classList.remove('fertig'); el.textContent = '';
+    for (const ch of text) {
+      if (tk !== token) return false;
+      el.textContent += ch;
+      await sleep(reduce ? 0 : speed + (ch === '.' ? 160 : 0));
+    }
+    el.classList.add('fertig');
+    return true;
+  }
+  hooks['s-hallo'] = { enter: async tk => { const el = $('#s-hallo .typed'); el.textContent = ''; await sleep(1300); if (tk === token) typeInto(el, el.dataset.text, 34, tk); } };
+
+  /* ======================= Szene 3: SPS ======================= */
+  hooks['s-sps'] = {
+    enter: async tk => {
+      const box = $('#box'), belt = $('#belt'), set = (id, v) => $(id).classList.toggle('is1', v);
+      let zyklus = 0;
+      const reset = () => { ['#in0', '#beam', '#w1', '#bAnd', '#w2', '#bTon', '#w3', '#lamp'].forEach(id => set(id, false)); set('#w1', true); $('#tbar').style.transition = 'none'; $('#tbar').style.width = '0'; };
+      await sleep(1200);
+      while (tk === token) {
+        reset(); zyklus++; $('#spsCycle').textContent = 'Zyklus ' + zyklus;
+        box.style.transition = 'none'; box.style.left = '-60px'; box.style.opacity = 1; box.offsetWidth;
+        belt.classList.add('run');
+        const w = belt.clientWidth;
+        box.style.transition = 'left 2.2s linear'; box.style.left = (w * .72 - 54) + 'px';
+        await sleep(2200); if (tk !== token) return;
+        belt.classList.remove('run');
+        set('#beam', true); set('#in0', true);
+        await sleep(250); set('#bAnd', true); set('#w2', true);
+        await sleep(200); set('#bTon', true);
+        const tb = $('#tbar'); tb.offsetWidth; tb.style.transition = 'width 2s linear'; tb.style.width = '100%';
+        await sleep(2000); if (tk !== token) return;
+        set('#w3', true); set('#lamp', true);
+        await sleep(1700); if (tk !== token) return;
+        box.style.transition = 'left .9s cubic-bezier(.5,0,.8,.4), opacity .9s'; box.style.left = (w + 20) + 'px'; belt.classList.add('run');
+        await sleep(500);
+        reset();
+        await sleep(600);
+      }
+    }
+  };
+
+  /* ======================= Szene 4: Elmo-Meldungen ======================= */
+  const tgIcon = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L22.9 5.6c.3-1-.5-1.8-1.4-1.4zM9.4 14.6l8.3-7.4-6.6 8.6-.3 2.9z"/></svg>';
+  hooks['s-elmo'] = {
+    enter: async tk => {
+      const box = $('#toasts'); box.innerHTML = '';
+      const msgs = [
+        ['Elmo · 07:00', 'Guten Morgen. 4 Termine heute, ab 15 Uhr Regen. Schirm mitnehmen.'],
+        ['Elmo · 08:12', 'Stau auf der B8. Fahr am besten 10 Minuten früher los.'],
+        ['Elmo · 12:40', 'Neue Datei in „Mathe 1“. Zusammenfassung liegt bereit.']
+      ];
+      await sleep(1600);
+      for (const [t, m] of msgs) {
+        if (tk !== token) return;
+        const el = document.createElement('div');
+        el.className = 'toast'; el.innerHTML = `<span class="ic">${tgIcon}</span><span><b>${t}</b>${m}</span>`;
+        box.prepend(el);
+        if (box.children.length > 2) { const last = box.lastElementChild; last.classList.add('gone'); setTimeout(() => last.remove(), 450); }
+        await sleep(2600);
+      }
+    },
+    leave: () => { $('#toasts').innerHTML = ''; }
+  };
+
+  /* ======================= Szene 6: Zahlen ======================= */
+  hooks['s-mit'] = {
+    enter: async tk => {
+      await sleep(700);
+      $$('[data-count]').forEach(el => {
+        const to = +el.dataset.count, t = performance.now();
+        const step = now => { if (tk !== token) return; const p = Math.min(1, (now - t) / 1100); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      });
+    }
+  };
+
+  /* ======================= Szene 5: n8n-Workflow ======================= */
+  const ICON = {
+    hook: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    iff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h6l4-6h6M10 12l4 6h6"/></svg>',
+    ai: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',
+    parse: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H6a2 2 0 0 0-2 2v4l-2 2 2 2v4a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v4l2 2-2 2v4a2 2 0 0 1-2 2h-2"/></svg>',
+    sw: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6M9 12l5-7h7M9 12h12M9 12l5 7h7"/></svg>',
+    bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8 7h7M8 11h5"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    stop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 16.5l9-9"/></svg>',
+    reply: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 8 5 12l5 4"/><path d="M5 12h9a5 5 0 0 1 5 5v1"/></svg>'
+  };
+  const NODES = {
+    in:      { x: 60,   y: 165, l: 'Anfrage kommt rein', i: 'hook', c: 'node--trigger', ic: '#ffcf6b' },
+    budget:  { x: 185,  y: 165, l: 'Budget-Wächter', i: 'code', ic: '#9fd0ff' },
+    iff:     { x: 310,  y: 165, l: 'Budget frei?', i: 'iff', ic: '#b8f5d9' },
+    ki:      { x: 445,  y: 95,  l: 'KI liest die Anfrage', i: 'ai', c: 'node--ai' },
+    limit:   { x: 445,  y: 255, l: 'Limit erreicht', i: 'stop', ic: '#ff9a7a' },
+    parse:   { x: 575,  y: 95,  l: 'Antwort auswerten', i: 'parse', ic: '#9fd0ff' },
+    sw:      { x: 705,  y: 95,  l: 'Wohin damit?', i: 'sw', ic: '#b8f5d9' },
+    notfall: { x: 850,  y: 22,  l: 'Chef aufs Handy', i: 'bell', ic: '#ff8a6b' },
+    normal:  { x: 850,  y: 125, l: 'Ins Auftragsbuch', i: 'book', ic: '#8fd3ff' },
+    spaeter: { x: 850,  y: 228, l: 'Für später sortiert', i: 'clock', ic: '#c4c4ca' },
+    out:     { x: 1010, y: 125, l: 'Ergebnis zurück', i: 'reply', ic: '#ffcf6b' }
+  };
+  const EDGES = [
+    ['in', 'budget'], ['budget', 'iff'], ['iff', 'ki', 'true'], ['iff', 'limit', 'false'], ['ki', 'parse'], ['parse', 'sw'],
+    ['sw', 'notfall'], ['sw', 'normal'], ['sw', 'spaeter'], ['notfall', 'out'], ['normal', 'out'], ['spaeter', 'out']
+  ];
+  const flow = $('#flow'), svg = $('#edges');
+  const half = 1100 * .074 / 2;
+  for (const [id, n] of Object.entries(NODES)) {
+    const el = document.createElement('div');
+    el.className = 'node ' + (n.c || ''); el.id = 'n-' + id;
+    el.style.left = (n.x / 1100 * 100) + '%'; el.style.top = (n.y / 330 * 100) + '%';
+    el.innerHTML = `<div class="node__box" style="${n.ic ? '--ic:' + n.ic : ''}">${ICON[n.i]}</div><div class="node__lbl">${n.l}</div>`;
+    flow.appendChild(el);
+  }
+  for (const [a, b, lbl] of EDGES) {
+    const A = NODES[a], B = NODES[b];
+    const x1 = A.x + half, x2 = B.x - half, mx = (x1 + x2) / 2;
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', `M${x1},${A.y} C${mx},${A.y} ${mx},${B.y} ${x2},${B.y}`);
+    p.setAttribute('class', 'edge'); p.id = `e-${a}-${b}`;
+    svg.appendChild(p);
+    if (lbl) {
+      const t = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      t.setAttribute('x', mx + 6); t.setAttribute('y', (A.y + B.y) / 2 + (B.y < A.y ? -6 : 14));
+      t.setAttribute('class', 'edge-lbl'); t.textContent = lbl;
+      svg.appendChild(t);
+    }
+  }
+  const node = id => $('#n-' + id), edge = (a, b) => $(`#e-${a}-${b}`);
+  function resetFlow() {
+    $$('.node', flow).forEach(n => n.classList.remove('run', 'ok', 'skip', 'stop'));
+    $$('.edge', svg).forEach(e => e.classList.remove('lit', 'done', 'skip'));
+  }
+  function follow(id) {
+    const wrap = $('#flowWrap'), n = node(id);
+    if (wrap.scrollWidth <= wrap.clientWidth) return;
+    wrap.scrollTo({ left: n.offsetLeft - wrap.clientWidth / 2, behavior: 'smooth' });
+  }
+  async function step(id, ms, tk) {
+    node(id).classList.add('run'); follow(id);
+    await sleep(ms);
+    if (tk !== runToken) throw 0;
+    node(id).classList.remove('run'); node(id).classList.add('ok');
+  }
+  async function pass(a, b, tk) {
+    const e = edge(a, b); e.classList.add('lit');
+    await sleep(380);
+    if (tk !== runToken) throw 0;
+    e.classList.remove('lit'); e.classList.add('done');
+  }
+
+  const REC = {
+    nachricht: 'Hallo, bei uns ist seit heute Morgen die Heizung komplett aus und im Haus wird es langsam richtig kalt. Wir haben zwei kleine Kinder. Könnten Sie heute noch vorbeikommen? Frankfurter Str. 12 in Hennef.',
+    res: {"ok":true,"kategorie":"Notfall","gewerk":"Heizung","dringlichkeit":"hoch","zusammenfassung":"Heizung fällt komplett aus, im Haus wird es kalt, kleine Kinder betroffen.","fehlende_infos":["Telefonnummer für Rückruf","genauer Heizgerätetyp","Seit wann genau funktioniert die Heizung nicht"],"antwortentwurf":"Sehr geehrte Frau Becker, vielen Dank für Ihre Nachricht. Wir verstehen, wie wichtig die Heizung vor allem mit kleinen Kindern ist und werden uns so schnell wie möglich bei Ihnen melden. Bitte teilen Sie uns noch Ihre Telefonnummer, den Typ Ihrer Heizungsanlage und den genauen Ausfallzeitpunkt mit, damit wir gezielt helfen können. Wir melden uns umgehend, um das weitere Vorgehen zu besprechen.\n\nIhr Team vom Musterbetrieb Haustechnik","uebrig":1,"weg":"notfall","aktion":"Sofort-Meldung aufs Handy des Chefs, Antwortentwurf liegt bereit","dauer_ms":2866}
+  };
+
+  let endpoint = '', online = false, uebrig = 2, runToken = 0, busy = false, recPlayed = false;
+  const msg = $('#msg'), send = $('#send'), hint = $('#hint');
+
+  function setStatus(kind, text) {
+    const s = $('#status'); s.className = 'status ' + kind; s.lastElementChild.textContent = text;
+  }
+  async function checkServer() {
+    try {
+      const c = await (await fetch('demo.json', { cache: 'no-store' })).json();
+      endpoint = (c.endpoint || '').replace(/\/$/, '');
+      const r = await fetch(endpoint + '/status', { signal: AbortSignal.timeout(6000) });
+      online = !!(await r.json()).online;
+    } catch { online = false; }
+    updateStatus();
+  }
+  function updateStatus() {
+    if (online && uebrig > 0) { setStatus('live', 'Live verbunden'); send.disabled = false; send.textContent = 'Live durch mein n8n schicken'; hint.textContent = `Noch ${uebrig} ${uebrig === 1 ? 'Durchlauf' : 'Durchläufe'} frei, damit das KI-Budget der Demo reicht.`; }
+    else if (online) { setStatus('rec', 'Budget aufgebraucht'); send.disabled = false; send.textContent = 'Aufzeichnung nochmal abspielen'; hint.textContent = 'Danke fürs Ausprobieren! Die Aufzeichnung läuft weiterhin.'; }
+    else { setStatus('rec', 'Server gerade offline'); send.disabled = false; send.textContent = 'Aufzeichnung abspielen'; hint.textContent = 'Mein n8n läuft auf meinem eigenen Rechner und schläft gerade. Die Aufzeichnung zeigt einen echten Durchlauf.'; }
+  }
+
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function think(on) { $('#resEmpty .orb').classList.toggle('orb--think', on); }
+  async function showResult(r, live, tk) {
+    $('#resMode').textContent = live ? `live · ${(r.dauer_ms / 1000).toFixed(1).replace('.', ',')} s` : 'Aufzeichnung';
+    $('#resEmpty').hidden = true;
+    const body = $('#resBody'); body.hidden = false;
+    if (!r.ok) {
+      body.innerHTML = `<div class="tags"><span class="tag hoch">Gestoppt</span></div><p class="res__sum">${esc(r.grund || 'Das hat nicht geklappt.')}</p>`;
+      return;
+    }
+    const miss = (r.fehlende_infos || []).length ? `<p class="res__miss"><b>Fehlt noch:</b> ${r.fehlende_infos.map(esc).join(' · ')}</p>` : '';
+    body.innerHTML = `
+      <div class="tags">
+        <span class="tag ${esc(r.dringlichkeit)}">${r.dringlichkeit === 'hoch' ? 'Dringend' : r.dringlichkeit === 'normal' ? 'Normal' : 'Kann warten'}</span>
+        <span class="tag" style="animation-delay:.08s">${esc(r.kategorie)}</span>
+        <span class="tag" style="animation-delay:.16s">${esc(r.gewerk)}</span>
+      </div>
+      <p class="res__sum">${esc(r.zusammenfassung)}</p>
+      <p class="res__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>${esc(r.aktion)}</p>
+      ${miss}
+      <div class="draft"><div class="draft__h"><span>Antwortentwurf</span><span>wartet auf Freigabe</span></div><span id="draftTxt"></span></div>
+      <p class="res__foot">${live ? 'Gerade eben echt durch n8n + OpenAI gelaufen.' : 'Echter Durchlauf, vorher aufgezeichnet.'}</p>`;
+    const d = $('#draftTxt'), txt = r.antwortentwurf || '';
+    for (let k = 0; k < txt.length; k += 3) { if (tk !== runToken) return; d.textContent = txt.slice(0, k + 3); await sleep(reduce ? 0 : 9); }
+  }
+
+  async function run(live, text) {
+    const tk = ++runToken; busy = true; send.disabled = true; send.classList.remove('nudge');
+    resetFlow(); think(true);
+    $('#resBody').hidden = true; $('#resEmpty').hidden = false; $('#resMode').textContent = '';
+    const answer = live
+      ? fetch(endpoint + '/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nachricht: text }), signal: AbortSignal.timeout(45000) })
+          .then(async r => ({ status: r.status, data: await r.json() })).catch(() => ({ status: 0, data: { ok: false, grund: 'Der Server hat nicht geantwortet.' } }))
+      : sleep(1900).then(() => ({ status: 200, data: REC.res }));
+    try {
+      await step('in', 450, tk); await pass('in', 'budget', tk);
+      await step('budget', 450, tk); await pass('budget', 'iff', tk);
+      node('iff').classList.add('run'); follow('iff');
+      const kiStart = performance.now();
+      const { status, data } = await answer;
+      if (tk !== runToken) return;
+      await sleep(Math.max(0, 350 - (performance.now() - kiStart)));
+      node('iff').classList.remove('run'); node('iff').classList.add('ok');
+      if (!data.ok) {
+        if (status === 429) { uebrig = 0; }
+        ['ki', 'parse', 'sw', 'notfall', 'normal', 'spaeter', 'out'].forEach(n => node(n).classList.add('skip'));
+        $$('.edge', svg).filter(e => !e.classList.contains('done') && e.id !== 'e-iff-limit').forEach(e => e.classList.add('skip'));
+        await pass('iff', 'limit', tk); node('limit').classList.add('stop');
+        think(false); await showResult(data, live, tk);
+        if (!live || status === 0) online = status !== 0 && online;
+        return;
+      }
+      edge('iff', 'limit').classList.add('skip'); node('limit').classList.add('skip');
+      await pass('iff', 'ki', tk);
+      await step('ki', live ? 500 : 1300, tk); await pass('ki', 'parse', tk);
+      await step('parse', 350, tk); await pass('parse', 'sw', tk);
+      await step('sw', 400, tk);
+      const way = { notfall: 'notfall', normal: 'normal', spaeter: 'spaeter' }[data.weg] || 'normal';
+      ['notfall', 'normal', 'spaeter'].filter(w => w !== way).forEach(w => { node(w).classList.add('skip'); edge('sw', w).classList.add('skip'); edge(w, 'out').classList.add('skip'); });
+      await pass('sw', way, tk); await step(way, 450, tk); await pass(way, 'out', tk); await step('out', 350, tk);
+      if (live && typeof data.uebrig === 'number') uebrig = data.uebrig;
+      think(false);
+      await showResult(data, live, tk);
+    } catch (e) { /* abgebrochen */ }
+    finally { if (tk === runToken) { busy = false; think(false); updateStatus(); } }
+  }
+
+  $('#examples').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    msg.value = b.dataset.t; msg.focus(); setPlaying(false);
+  });
+  msg.addEventListener('focus', () => setPlaying(false));
+  send.onclick = () => {
+    setPlaying(false);
+    if (online && uebrig > 0) {
+      const t = msg.value.trim();
+      if (t.length < 15) { hint.textContent = 'Schreibt ein, zwei Sätze, oder tippt oben auf ein Beispiel.'; msg.focus(); return; }
+      run(true, t);
+    } else { msg.value = REC.nachricht; run(false); }
+  };
+
+  hooks['s-n8n'] = {
+    enter: async tk => {
+      updateStatus();
+      if (recPlayed) return;
+      await sleep(1700); if (tk !== token) return;
+      // Wie ein Video: Anfrage wird eingetippt und läuft durch den Workflow
+      msg.value = '';
+      for (let k = 0; k < REC.nachricht.length; k += 2) { if (tk !== token || document.activeElement === msg) return; msg.value = REC.nachricht.slice(0, k + 2); await sleep(reduce ? 0 : 14); }
+      await sleep(400); if (tk !== token) return;
+      recPlayed = true;
+      await run(false);
+      if (tk !== token) return;
+      segs[cur].firstChild.style.width = '100%';
+      msg.value = '';
+      send.classList.add('nudge');
+      hint.textContent = online ? `Jetzt ihr: eigene Anfrage schreiben oder ein Beispiel antippen. Noch ${uebrig} Durchläufe frei.` : hint.textContent;
+    },
+    leave: () => { runToken++; busy = false; updateStatus(); }
+  };
+
+  checkServer();
+  go(0);
+  raf = requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
