@@ -442,6 +442,30 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
 .bubble { display: flex; gap: 10px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 18px; background: rgba(36, 36, 42, .85); box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 30px rgba(0, 0, 0, .45); font-size: 13px; color: var(--text-2); animation: toastIn .8s var(--spring) both; }
 .bubble b { display: block; color: var(--text); font-weight: 500; font-size: 11px; margin-bottom: 2px; }
 .bubble__ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(150deg, #3aa4ff, #2a6cff); font-size: 15px; }
+.cta { margin: 34px auto 0; display: grid; justify-items: center; gap: 10px; }
+.glow {
+  position: relative; isolation: isolate; padding: 22px 46px; border-radius: 999px; color: #fff; text-align: center;
+  background: linear-gradient(120deg, #6f7dff, #b48cff 45%, #ff8fb0 75%, #ffc36b); background-size: 220% 220%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .25) inset, 0 18px 50px rgba(150, 120, 255, .45), 0 0 90px rgba(255, 140, 180, .35);
+  animation: glowShift 6s ease-in-out infinite alternate, glowPulse 2.6s ease-in-out infinite;
+  transition: transform .5s var(--spring), filter .2s;
+}
+.glow::before { content: ""; position: absolute; inset: -14px; z-index: -1; border-radius: inherit; background: inherit; filter: blur(26px); opacity: .7; animation: glowPulse 2.6s ease-in-out infinite; }
+.glow__ring { position: absolute; inset: -3px; border-radius: inherit; padding: 2px; background: conic-gradient(from var(--gr, 0deg), transparent 0 60%, #fff 78%, transparent 92%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: glowRing 3s linear infinite; }
+@property --gr { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes glowRing { to { --gr: 360deg; } }
+@keyframes glowShift { to { background-position: 100% 50%; } }
+@keyframes glowPulse { 0%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, .25) inset, 0 18px 50px rgba(150, 120, 255, .4), 0 0 70px rgba(255, 140, 180, .3); } 50% { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35) inset, 0 22px 60px rgba(150, 120, 255, .6), 0 0 120px rgba(255, 140, 180, .5); } }
+.glow__txt { display: grid; gap: 4px; }
+.glow__txt b { font-weight: 600; font-size: 22px; letter-spacing: -.01em; }
+.glow__txt small { font: 400 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; opacity: .85; }
+.glow:hover { transform: translateY(-3px) scale(1.03); filter: brightness(1.08); }
+.glow:active { transform: scale(.95); transition-duration: .1s; }
+.glow.busy { animation-duration: 6s, .8s; }
+.glow.fly { animation: fly .8s cubic-bezier(.5, -.4, .7, .2) both; }
+.glow:disabled { cursor: default; }
+.mailnote { margin-top: 30px; font-size: 16px; line-height: 1.6; color: var(--text-2); font-weight: 300; }
+.mailnote b { font-weight: 600; font-size: 18px; color: var(--text); background: linear-gradient(120deg, #fff, #c9bfff); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .orb.jubel { animation: jubel 1.2s var(--spring) both !important; }
 @keyframes jubel { 0% { transform: none; } 30% { transform: scale(1.25) translateY(-14px); } 60% { transform: scale(.92); } 100% { transform: none; opacity: 1; } }
 .sign { margin-top: 28px; font-weight: 200; font-size: 28px; letter-spacing: -.02em; }
@@ -704,7 +728,7 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
     <div class="inner">
       <div class="kicker a"><b>05</b> · Für euch gebaut · n8n</div>
       <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #ffb0c0 50%, #ff6d8a)">Ein Anfrage-Assistent für Handwerker.</h2>
-      <p class="lead a" style="--d:400ms; max-width:760px">Eine Kundenanfrage kommt rein. Die KI erkennt Gewerk und Dringlichkeit, schreibt einen Antwortentwurf, und bei einem Notfall wird sofort der Chef informiert. Das läuft gerade live auf meinem n8n.</p>
+      <p class="lead a" style="--d:400ms; max-width:760px">Eine Kundenanfrage kommt rein. Die KI erkennt Gewerk und Dringlichkeit, schreibt einen Antwortentwurf, und bei einem Notfall wird sofort der Chef informiert. Das läuft live: auf meinem n8n-Server oder, wenn mein Rechner aus ist, als 1:1-Nachbau in der Cloud.</p>
       <div class="since a" style="--d:550ms"><b>seit Dez. 2025</b><span>arbeite ich mit n8n,<br>auf meinem eigenen Server.</span></div>
 
       <div class="flow-wrap a" style="--d:700ms" id="flowWrap">
@@ -760,21 +784,21 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
     <div class="inner">
       <div class="orb a" id="endOrb" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
       <h2 class="a grad" style="--d:400ms">Lust auf ein Kennenlernen?</h2>
-      <p class="lead a" style="--d:700ms">Ein Klick genügt: Eure Nachricht landet sofort per Telegram auf meinem Handy, zugestellt von Elmo.</p>
+      <p class="lead a" style="--d:700ms">Ein Klick genügt, und ich werde sofort benachrichtigt.</p>
 
-      <form class="ping card a" style="--d:1000ms" id="ping" autocomplete="off">
-        <div class="ping__fields" id="pingFields">
-          <input name="name" maxlength="80" placeholder="Euer Name (optional)">
-          <input name="kontakt" maxlength="120" placeholder="Wie erreiche ich euch? Mail oder Telefon (optional)">
-          <input name="website" class="hp" tabindex="-1" aria-hidden="true">
-          <button class="send" type="submit" id="pingBtn">Interesse? Hier klicken</button>
-        </div>
+      <div class="cta a" style="--d:1000ms; --an: pop" id="cta">
+        <button class="glow" id="pingBtn" type="button">
+          <span class="glow__ring"></span>
+          <span class="glow__txt"><b>Ich habe Interesse</b><small>Lasse wird sofort benachrichtigt</small></span>
+        </button>
         <div class="ping__done" id="pingDone" hidden>
-          <div class="bubble"><span class="bubble__ic">📬</span><span><b>Elmo · gerade eben</b>Jemand hat auf „Interesse“ geklickt!</span></div>
-          <p><b>Ist angekommen.</b> Mein Handy hat gerade vibriert. Ich melde mich schnell bei euch.</p>
+          <div class="bubble"><span class="bubble__ic">🔔</span><span><b>Elmo · gerade eben</b>LKM hat Interesse!</span></div>
+          <p><b>Bin benachrichtigt!</b> Ich melde mich schnell bei euch.</p>
         </div>
-        <p class="hint" id="pingHint">Oder antwortet einfach auf meine Mail.</p>
-      </form>
+        <p class="hint" id="pingHint"></p>
+      </div>
+
+      <p class="mailnote a" style="--d:1250ms"><b>Über eine kurze Rückmeldung per E-Mail freue ich mich trotzdem sehr.</b><br>Einfach auf meine Mail antworten.</p>
 
       <div class="sign a" style="--d:1300ms">Lasse</div>
       <button class="again a" style="--d:1500ms" id="again">↺ Nochmal von vorn</button>
@@ -1071,31 +1095,55 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
     res: {"ok":true,"kategorie":"Notfall","gewerk":"Heizung","dringlichkeit":"hoch","zusammenfassung":"Heizung fällt komplett aus, im Haus wird es kalt, kleine Kinder betroffen.","fehlende_infos":["Telefonnummer für Rückruf","genauer Heizgerätetyp","Seit wann genau funktioniert die Heizung nicht"],"antwortentwurf":"Sehr geehrte Frau Becker, vielen Dank für Ihre Nachricht. Wir verstehen, wie wichtig die Heizung vor allem mit kleinen Kindern ist und werden uns so schnell wie möglich bei Ihnen melden. Bitte teilen Sie uns noch Ihre Telefonnummer, den Typ Ihrer Heizungsanlage und den genauen Ausfallzeitpunkt mit, damit wir gezielt helfen können. Wir melden uns umgehend, um das weitere Vorgehen zu besprechen.\n\nIhr Team vom Musterbetrieb Haustechnik","uebrig":1,"weg":"notfall","aktion":"Sofort-Meldung aufs Handy des Chefs, Antwortentwurf liegt bereit","dauer_ms":2866}
   };
 
-  let endpoint = '', online = false, uebrig = 2, runToken = 0, busy = false, recPlayed = false;
+  const CLOUD_URL = 'https://elmo.orb-hq.workers.dev/api/bewerbung/demo';
+  let endpoint = '', n8nOnline = false, online = true, source = 'cloud', uebrig = 2, runToken = 0, busy = false, recPlayed = false;
   const msg = $('#msg'), send = $('#send'), hint = $('#hint');
 
   function setStatus(kind, text) {
     const s = $('#status'); s.className = 'status ' + kind; s.lastElementChild.textContent = text;
   }
+  // Zuerst Lasses echtes n8n fragen. Ist der PC aus, übernimmt die Cloud-Version mit identischen Schritten.
   async function checkServer() {
     try {
       const c = await (await fetch('demo.json?t=' + Date.now(), { cache: 'no-store' })).json();
       endpoint = (c.endpoint || '').replace(/\/$/, '');
-      const r = await fetch(endpoint + '/status', { signal: AbortSignal.timeout(6000) });
-      online = !!(await r.json()).online;
-    } catch { online = false; }
+      const r = await fetch(endpoint + '/status', { signal: AbortSignal.timeout(5000) });
+      n8nOnline = !!(await r.json()).online;
+    } catch { n8nOnline = false; }
+    source = n8nOnline ? 'n8n' : 'cloud';
     updateStatus();
   }
   function updateStatus() {
-    if (online && uebrig > 0) { setStatus('live', 'Live verbunden'); send.disabled = false; send.textContent = 'Live durch mein n8n schicken'; hint.textContent = `Noch ${uebrig} ${uebrig === 1 ? 'Durchlauf' : 'Durchläufe'} frei, damit das KI-Budget der Demo reicht.`; }
+    if (online && uebrig > 0) {
+      setStatus('live', source === 'n8n' ? 'Live · mein n8n-Server' : 'Live · Cloud-Version');
+      send.disabled = false; send.textContent = 'Live durch den Workflow schicken';
+      hint.textContent = (source === 'n8n' ? '' : 'Mein Rechner mit n8n schläft gerade, deshalb läuft derselbe Workflow als 1:1-Nachbau in der Cloud. ') + `Noch ${uebrig} ${uebrig === 1 ? 'Durchlauf' : 'Durchläufe'} frei.`;
+    }
     else if (online) { setStatus('rec', 'Budget aufgebraucht'); send.disabled = false; send.textContent = 'Aufzeichnung nochmal abspielen'; hint.textContent = 'Danke fürs Ausprobieren! Die Aufzeichnung läuft weiterhin.'; }
-    else { setStatus('rec', 'Server gerade offline'); send.disabled = false; send.textContent = 'Aufzeichnung abspielen'; hint.textContent = 'Mein n8n läuft auf meinem eigenen Rechner und schläft gerade. Die Aufzeichnung zeigt einen echten Durchlauf.'; }
+    else { setStatus('rec', 'Gerade nicht erreichbar'); send.disabled = false; send.textContent = 'Aufzeichnung abspielen'; hint.textContent = 'Die Aufzeichnung zeigt einen echten Durchlauf.'; }
+  }
+
+  async function frage(url, text) {
+    try {
+      const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nachricht: text }), signal: AbortSignal.timeout(45000) });
+      return { status: r.status, data: await r.json() };
+    } catch { return { status: 0, data: { ok: false, grund: 'Der Server hat nicht geantwortet.' } }; }
+  }
+  async function frageLive(text) {
+    if (source === 'n8n') {
+      const r = await frage(endpoint + '/anfrage', text);
+      if (r.status !== 0 && r.status < 500) return r;
+      source = 'cloud'; // n8n weg -> nahtlos in die Cloud-Version
+    }
+    const r = await frage(CLOUD_URL, text);
+    if (r.status === 0) online = false;
+    return r;
   }
 
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   function think(on) { $('#resEmpty .orb').classList.toggle('orb--think', on); }
   async function showResult(r, live, tk) {
-    $('#resMode').textContent = live ? `live · ${(r.dauer_ms / 1000).toFixed(1).replace('.', ',')} s` : 'Aufzeichnung';
+    $('#resMode').textContent = live ? `live · ${r.quelle === 'cloud' ? 'Cloud' : 'n8n'} · ${(r.dauer_ms / 1000).toFixed(1).replace('.', ',')} s` : 'Aufzeichnung';
     $('#resEmpty').hidden = true;
     const body = $('#resBody'); body.hidden = false;
     if (!r.ok) {
@@ -1113,7 +1161,7 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
       <p class="res__act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>${esc(r.aktion)}</p>
       ${miss}
       <div class="draft"><div class="draft__h"><span>Antwortentwurf</span><span>wartet auf Freigabe</span></div><span id="draftTxt"></span></div>
-      <p class="res__foot">${live ? 'Gerade eben echt durch n8n + OpenAI gelaufen.' : 'Echter Durchlauf, vorher aufgezeichnet.'}</p>`;
+      <p class="res__foot">${!live ? 'Echter n8n-Durchlauf, vorher aufgezeichnet.' : r.quelle === 'cloud' ? 'Gerade eben echt gelaufen, als Cloud-Nachbau mit denselben Schritten und demselben Prompt wie in n8n.' : 'Gerade eben echt durch mein n8n + OpenAI gelaufen.'}</p>`;
     const d = $('#draftTxt'), txt = r.antwortentwurf || '';
     for (let k = 0; k < txt.length; k += 3) { if (tk !== runToken) return; d.textContent = txt.slice(0, k + 3); await sleep(reduce ? 0 : 9); }
   }
@@ -1123,8 +1171,7 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
     resetFlow(); think(true);
     $('#resBody').hidden = true; $('#resEmpty').hidden = false; $('#resMode').textContent = '';
     const answer = live
-      ? fetch(endpoint + '/anfrage', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nachricht: text }), signal: AbortSignal.timeout(45000) })
-          .then(async r => ({ status: r.status, data: await r.json() })).catch(() => ({ status: 0, data: { ok: false, grund: 'Der Server hat nicht geantwortet.' } }))
+      ? frageLive(text)
       : sleep(1900).then(() => ({ status: 200, data: REC.res }));
     try {
       await step('in', 450, tk); await pass('in', 'budget', tk);
@@ -1141,7 +1188,6 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
         $$('.edge', svg).filter(e => !e.classList.contains('done') && e.id !== 'e-iff-limit').forEach(e => e.classList.add('skip'));
         await pass('iff', 'limit', tk); node('limit').classList.add('stop');
         think(false); await showResult(data, live, tk);
-        if (!live || status === 0) online = status !== 0 && online;
         return;
       }
       edge('iff', 'limit').classList.add('skip'); node('limit').classList.add('skip');
@@ -1188,30 +1234,28 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
       segs[cur].firstChild.style.width = '100%';
       msg.value = '';
       send.classList.add('nudge');
-      hint.textContent = online ? `Jetzt ihr: eigene Anfrage schreiben oder ein Beispiel antippen. Noch ${uebrig} Durchläufe frei.` : hint.textContent;
+      if (online && uebrig > 0) hint.textContent = `Jetzt ihr: eigene Anfrage schreiben oder ein Beispiel antippen. Noch ${uebrig} Durchläufe frei.`;
     },
     leave: () => { runToken++; busy = false; updateStatus(); }
   };
 
   /* ======================= Szene 7: Interesse → Telegram ======================= */
   const PING_URL = 'https://elmo.orb-hq.workers.dev/api/bewerbung/interesse';
-  const ping = $('#ping');
-  ping.addEventListener('focusin', () => setPlaying(false));
-  ping.addEventListener('submit', async e => {
-    e.preventDefault();
+  $('#pingBtn').addEventListener('click', async () => {
     const btn = $('#pingBtn'), hint2 = $('#pingHint');
     if (btn.disabled) return;
-    btn.disabled = true; btn.textContent = 'Wird zugestellt …';
-    const f = new FormData(ping);
+    setPlaying(false);
+    btn.disabled = true; btn.classList.add('busy'); btn.querySelector('b').textContent = 'Wird zugestellt …';
     let ok = false, grund = '';
     try {
-      const r = await fetch(PING_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(f)), signal: AbortSignal.timeout(15000) });
+      const r = await fetch(PING_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nachricht: 'Klick auf „Ich habe Interesse“' }), signal: AbortSignal.timeout(15000) });
       const d = await r.json(); ok = !!d.ok; grund = d.grund || '';
     } catch { grund = 'Gerade hat es nicht geklappt.'; }
-    if (!ok) { btn.disabled = false; btn.textContent = 'Nochmal versuchen'; hint2.textContent = (grund ? grund + ' ' : '') + 'Antwortet sonst einfach auf meine Mail.'; return; }
+    btn.classList.remove('busy');
+    if (!ok) { btn.disabled = false; btn.querySelector('b').textContent = 'Nochmal versuchen'; hint2.textContent = (grund ? grund + ' ' : '') + 'Antwortet sonst einfach auf meine Mail.'; return; }
     btn.classList.add('fly');
-    await sleep(700);
-    $('#pingFields').hidden = true; $('#pingDone').hidden = false; hint2.hidden = true;
+    await sleep(750);
+    btn.hidden = true; $('#pingDone').hidden = false; hint2.textContent = '';
     const orb = $('#endOrb'); orb.classList.remove('jubel'); orb.offsetWidth; orb.classList.add('jubel');
   });
 
