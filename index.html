@@ -72,7 +72,7 @@ button { cursor: pointer; border: 0; background: none; }
 .story { position: relative; z-index: 1; height: 100%; }
 .scene {
   position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
-  padding: 84px 24px 104px; text-align: center; overflow-y: auto; overscroll-behavior: contain;
+  padding: 84px 24px 104px; text-align: center; overflow-y: auto; justify-content: flex-start; overscroll-behavior: contain;
   opacity: 0; visibility: hidden; transform: scale(.97); filter: blur(6px);
   transition: opacity .7s var(--smooth), transform .9s var(--spring-soft), filter .7s var(--smooth), visibility 0s .7s;
 }
@@ -176,6 +176,72 @@ h2 { font-size: clamp(32px, 5vw, 66px); }
 .lamp { width: 30px; height: 30px; border-radius: 50%; background: #26262b; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); transition: all .25s; flex: none; }
 .lamp.is1 { background: radial-gradient(circle at 40% 35%, #fff, #ffd36b 40%, #ff9d2e); box-shadow: 0 0 26px #ffb347, 0 0 60px rgba(255, 179, 71, .5); }
 .sps__note { margin-top: 16px; font: 300 12px/1.5 var(--mono); color: var(--muted); }
+.nets { display: grid; gap: 12px; }
+.net { display: flex; align-items: center; gap: 0; padding: 10px 12px; border-radius: 14px; background: rgba(0, 0, 0, .25); box-shadow: var(--edge); }
+.net__nr { font: 400 10px/1 var(--mono); color: var(--muted); width: 38px; flex: none; }
+.ins { display: grid; gap: 6px; min-width: 190px; }
+.sig { display: flex; align-items: center; gap: 8px; font: 400 12px/1.2 var(--mono); color: var(--text-2); }
+.sig .led { width: 11px; height: 11px; }
+.sig.is1 .led { background: var(--ok); box-shadow: 0 0 12px var(--ok); }
+.neg { text-decoration: overline; }
+.net .wire { width: 30px; }
+.net .blk { min-width: 58px; padding: 8px; font-size: 12px; }
+.outs { display: flex; align-items: center; gap: 10px; margin-left: auto; padding-left: 12px; font: 400 12px/1.2 var(--mono); color: var(--text-2); text-align: right; flex-direction: row-reverse; }
+.outs .lamp { width: 24px; height: 24px; }
+.motor { width: 26px; height: 26px; color: #55555c; display: grid; place-items: center; transition: color .2s, filter .2s; flex: none; }
+.motor svg { width: 100%; height: 100%; }
+.motor.is1 { color: var(--ok); filter: drop-shadow(0 0 6px var(--ok)); }
+.motor.is1 svg { animation: spin 1s linear infinite; }
+.cnt { min-width: 38px; padding: 5px 8px; border-radius: 8px; background: #0a0a0c; box-shadow: var(--edge-strong); font: 400 15px/1 var(--mono); color: var(--ok); text-align: center; flex: none; }
+.cnt.bump { animation: pop .45s var(--spring); }
+
+/* ---------- Szene 4: Projekte ---------- */
+#s-elmo h2 { font-size: clamp(28px, 3.6vw, 50px); }
+#s-elmo .lead { margin-top: 12px; }
+.bento { display: grid; grid-template-columns: 1.4fr 1fr 1fr; grid-auto-rows: auto; gap: 12px; margin-top: 22px; text-align: left; }
+.proj { padding: 16px; overflow: hidden; --an: pop; transition: transform .6s var(--spring), box-shadow .4s; }
+.proj::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(120% 90% at 0% 0%, color-mix(in srgb, var(--pc) 22%, transparent), transparent 60%); opacity: 0; transition: opacity .5s; }
+.proj.lit { transform: translateY(-4px) scale(1.015); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pc) 55%, transparent), 0 18px 40px rgba(0, 0, 0, .45), 0 0 34px color-mix(in srgb, var(--pc) 22%, transparent); }
+.proj.lit::before { opacity: 1; }
+.proj h3 { font-weight: 300; font-size: 22px; letter-spacing: -.02em; margin-top: 6px; position: relative; }
+.proj p { margin-top: 8px; font-size: 13.5px; line-height: 1.5; color: var(--text-2); font-weight: 300; position: relative; }
+.proj__tag { font: 400 10px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--pc); position: relative; }
+.proj__ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; margin-bottom: 12px; background: rgba(255, 255, 255, .05); box-shadow: var(--edge-strong); color: var(--pc); position: relative; }
+.proj__ic svg { width: 18px; height: 18px; filter: drop-shadow(0 0 6px var(--pc)); }
+.proj.lit .proj__ic { animation: pop .6s var(--spring); }
+.proj--big { grid-row: span 3; display: grid; grid-template-columns: 1fr 200px; gap: 18px; align-items: center; }
+.proj--big h3 { font-size: 34px; }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; }
+.stack span { padding: 5px 9px; border-radius: 999px; font: 400 10.5px/1 var(--mono); color: var(--muted); box-shadow: var(--edge-strong); }
+.mini { position: relative; height: 300px; border-radius: 30px; padding: 40px 10px 10px; background: radial-gradient(120% 60% at 50% 0%, #1d1d21 0%, #0a0a0c 55%, #050506 100%); box-shadow: 0 0 0 6px #1c1c21, 0 0 0 7px rgba(255, 255, 255, .12), 0 24px 50px rgba(0, 0, 0, .55); overflow: hidden; }
+.mini .notch { top: 10px; width: 70px; margin-left: -35px; height: 18px; }
+.mini .p-greet .orb { --s: 36px; }
+.mini .p-greet b { font-size: 16px; }
+.mini .p-card { margin-top: 10px; padding: 10px; border-radius: 16px; }
+.mini .p-ev { font-size: 11.5px; padding: 5px 0; }
+.mini .p-ring svg { width: 40px; height: 40px; }
+.mini .p-ring p { font-size: 11.5px; }
+.mini .toasts { top: 32px; left: 6px; right: 6px; }
+.mini .toast { font-size: 10.5px; padding: 8px 9px; border-radius: 14px; }
+.mini .toast b { font-size: 10px; }
+.mini .toast .ic { width: 22px; height: 22px; border-radius: 7px; }
+.skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 12px; position: relative; }
+.skills span { font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.skills b { font-weight: 400; padding: 6px 10px; border-radius: 999px; color: var(--text-2); background: rgba(255, 255, 255, .04); box-shadow: var(--edge-strong); }
+
+/* ---------- Szene 2: Zeitleiste ---------- */
+.me { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; text-align: left; }
+.me .lead { margin-left: 0; }
+.me .chips { justify-content: flex-start; }
+.tl { list-style: none; position: relative; padding-left: 30px; }
+.tl::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: linear-gradient(#6f8bff, #8fd3ff 60%, rgba(143, 211, 255, .1)); transform-origin: top; transform: scaleY(0); }
+.on .tl::before { transition: transform 1.8s var(--smooth) .8s; transform: none; }
+.tl li { position: relative; padding: 0 0 24px; }
+.tl li:last-child { padding-bottom: 0; }
+.tl b { display: block; font-weight: 500; font-size: 17px; letter-spacing: -.01em; }
+.tl span:not(.tl__dot) { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--muted); font-weight: 300; }
+.tl__dot { position: absolute; left: -28px; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: #0b0b0d; box-shadow: inset 0 0 0 2px #8fd3ff, 0 0 12px rgba(143, 211, 255, .5); }
+.tl .is-now .tl__dot { background: #8fd3ff; animation: halo 2.4s ease-in-out infinite; }
 
 /* ---------- Szene 4: Elmo ---------- */
 .elmo { display: grid; grid-template-columns: 1.05fr .95fr; gap: 40px; align-items: center; text-align: left; }
@@ -207,7 +273,7 @@ h2 { font-size: clamp(32px, 5vw, 66px); }
 .p-ring p b { font-weight: 500; color: var(--text); }
 .toasts { position: absolute; left: 10px; right: 10px; top: 40px; z-index: 4; display: grid; gap: 8px; }
 .toast {
-  display: flex; gap: 10px; padding: 11px 12px; border-radius: 18px; background: rgba(36, 36, 42, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  display: flex; gap: 10px; padding: 11px 12px; border-radius: 18px; background: rgba(36, 36, 42, .96); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 30px rgba(0, 0, 0, .45); font-size: 12px; line-height: 1.35; color: var(--text-2);
   animation: toastIn .7s var(--spring) both;
 }
@@ -312,6 +378,22 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
 .on#s-ende .orb { animation: orbIn 1.4s var(--spring) both; }
 .again { margin-top: 36px; padding: 12px 20px; border-radius: 999px; box-shadow: var(--edge-strong); font-size: 14px; color: var(--text-2); transition: transform .4s var(--spring), background .2s; }
 .again:hover { background: rgba(255, 255, 255, .06); transform: translateY(-2px); }
+.ping { width: min(560px, 100%); margin: 30px auto 0; padding: 18px; text-align: left; }
+.ping__fields { display: grid; gap: 10px; }
+.ping input { width: 100%; padding: 13px 14px; border-radius: 14px; border: 0; outline: 0; background: rgba(0, 0, 0, .35); box-shadow: var(--edge-strong); font: 300 15px var(--sans); color: var(--text); }
+.ping input:focus { box-shadow: inset 0 0 0 1px rgba(160, 175, 255, .6), 0 0 0 4px rgba(160, 175, 255, .12); }
+.ping .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ping .send { background: linear-gradient(120deg, #7f8cff, #b9a8ff 55%, #8fd3ff); box-shadow: 0 10px 30px rgba(130, 140, 255, .3); }
+.ping .send.fly { animation: fly .8s cubic-bezier(.5, -.4, .7, .2) both; }
+@keyframes fly { 40% { transform: scale(.96); } 100% { transform: translateY(-40px) scale(.6); opacity: 0; } }
+.ping__done { display: grid; gap: 14px; justify-items: center; text-align: center; padding: 6px 0; }
+.ping__done p { color: var(--text-2); font-size: 15px; line-height: 1.5; animation: rise .7s var(--spring) .5s both; }
+.ping__done p b { color: var(--text); font-weight: 500; }
+.bubble { display: flex; gap: 10px; align-items: center; text-align: left; padding: 12px 14px; border-radius: 18px; background: rgba(36, 36, 42, .85); box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 14px 30px rgba(0, 0, 0, .45); font-size: 13px; color: var(--text-2); animation: toastIn .8s var(--spring) both; }
+.bubble b { display: block; color: var(--text); font-weight: 500; font-size: 11px; margin-bottom: 2px; }
+.bubble__ic { width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: linear-gradient(150deg, #3aa4ff, #2a6cff); font-size: 15px; }
+.orb.jubel { animation: jubel 1.2s var(--spring) both !important; }
+@keyframes jubel { 0% { transform: none; } 30% { transform: scale(1.25) translateY(-14px); } 60% { transform: scale(.92); } 100% { transform: none; opacity: 1; } }
 .sign { margin-top: 28px; font-weight: 200; font-size: 28px; letter-spacing: -.02em; }
 
 /* ---------- Steuerung ---------- */
@@ -330,6 +412,14 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
 @media (max-width: 860px) {
   .scene { padding: 76px 18px 100px; justify-content: flex-start; }
   .scene > .inner { margin-top: auto; margin-bottom: auto; }
+  .me { grid-template-columns: 1fr; gap: 30px; }
+  .bento { grid-template-columns: 1fr; }
+  .proj--big { grid-row: auto; grid-template-columns: 1fr; }
+  .mini { width: 220px; justify-self: center; }
+  .net { flex-wrap: wrap; row-gap: 10px; }
+  .net__nr { width: 100%; }
+  .ins { min-width: 0; width: 100%; }
+  .outs { margin-left: 8px; }
   .elmo { grid-template-columns: 1fr; gap: 28px; text-align: center; }
   .elmo .lead { margin-left: auto; }
   .elmo .chips { justify-content: center; }
@@ -376,11 +466,13 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
   </section>
 
   <!-- 2 · Kurz zu mir -->
-  <section class="scene" id="s-ich" data-name="Kurz zu mir" data-dur="8000" data-glow="rgba(90,190,255,.15)">
-    <div class="inner">
+  <section class="scene" id="s-ich" data-name="Kurz zu mir" data-dur="10000" data-glow="rgba(90,190,255,.15)">
+    <div class="inner me">
+      <div>
       <div class="kicker a"><b>01</b> · Kurz zu mir</div>
       <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #8fd3ff 55%, #6f8bff)">Elektrotechnik-Student<br>aus Hennef.</h2>
-      <p class="lead a" style="--d:450ms">Ich mag es, wenn Dinge von allein laufen. Erst in der Automatisierungstechnik, inzwischen auch im Büro und im Alltag.</p>
+      <p class="lead a" style="--d:450ms">Ich mag es, wenn Dinge von allein laufen. Erst in der Automatisierungstechnik, inzwischen auch im Büro und im Alltag. Am liebsten lerne ich, indem ich etwas baue, das danach wirklich benutzt wird.</p>
+      <p class="small a" style="--d:700ms; margin-top:16px">Privat: Home-Gym, Gravelbike und ein eigener Minecraft-Server für Freunde.</p>
       <div class="chips">
         <span class="chip a" style="--d:900ms; --c:#8fd3ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hennef (Sieg)</span>
         <span class="chip a" style="--d:1050ms; --c:#9fb4ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>Elektrotechnik · H-BRS</span>
@@ -388,81 +480,135 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
         <span class="chip a" style="--d:1350ms; --c:#ffc36b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="16" r="3"/></svg>SPS · TIA Portal</span>
         <span class="chip a" style="--d:1500ms; --c:#ff8fa8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 12h4l5-6M11.5 12l5 6"/></svg>n8n · JavaScript · KI-APIs</span>
       </div>
+      </div>
+      <ol class="tl">
+        <li class="a" style="--d:900ms; --an: slideL"><span class="tl__dot"></span><b>Gesamtschule Hennef</b><span>Hier aufgewachsen, hier geblieben.</span></li>
+        <li class="a" style="--d:1300ms; --an: slideL"><span class="tl__dot"></span><b>Fachabitur Elektrotechnik</b><span>Carl-Reuther-Berufskolleg Hennef, Schwerpunkt Automatisierung: SPS-Programmierung mit TIA Portal.</span></li>
+        <li class="a" style="--d:1700ms; --an: slideL"><span class="tl__dot"></span><b>Elektrotechnik-Studium</b><span>Hochschule Bonn-Rhein-Sieg, seit dem Wintersemester 2026/27.</span></li>
+        <li class="a is-now" style="--d:2100ms; --an: slideL"><span class="tl__dot"></span><b>Nebenbei: eigene Projekte</b><span>KI-Assistenten, Automatisierungen, Web-Apps. Ein paar davon gleich.</span></li>
+      </ol>
     </div>
   </section>
 
   <!-- 3 · SPS -->
-  <section class="scene" id="s-sps" data-name="Woher ich komme" data-dur="11000" data-glow="rgba(79,224,166,.13)">
+  <section class="scene" id="s-sps" data-name="Woher ich komme" data-dur="13500" data-glow="rgba(79,224,166,.13)">
     <div class="inner">
       <div class="kicker a"><b>02</b> · Wo ich herkomme</div>
       <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #8ff0c4 55%, #3fcf8e)">Eingang → Logik → Ausgang.</h2>
-      <p class="lead a" style="--d:400ms">In der SPS-Programmierung zerlegt man Abläufe in saubere Schritte. Genau so gehe ich an Büro-Prozesse heran.</p>
+      <p class="lead a" style="--d:400ms">In der SPS-Programmierung zerlegt man Abläufe in saubere Schritte, denkt in Zuständen und plant Sonderfälle mit ein. Genau so gehe ich an Büro-Prozesse heran.</p>
 
       <div class="sps card a" style="--d:700ms" id="sps">
-        <div class="sps__head"><span>Netzwerk 1 · FUP</span><span id="spsCycle">Zyklus 0</span></div>
-        <div class="sps__net">
-          <div class="io">
-            <div class="io__row" id="in0"><span class="led"></span><span>Lichtschranke<br><span class="io__adr">%I0.0</span></span></div>
-            <div class="io__row is1" id="in1"><span class="led"></span><span>Freigabe<br><span class="io__adr">%I0.1</span></span></div>
+        <div class="sps__head"><span>OB1 · FUP · Förderband</span><span>Pakete gezählt: <b id="spsCount">0</b></span></div>
+        <div class="nets">
+          <div class="net">
+            <span class="net__nr">NW1</span>
+            <div class="ins"><span class="sig s-in0"><i class="led"></i>%I0.0 Lichtschranke</span><span class="sig s-in1 is1"><i class="led"></i>%I0.1 Freigabe</span></div>
+            <span class="wire s-and1"></span><div class="blk s-and1">&amp;</div><span class="wire s-and1"></span>
+            <div class="blk s-and1" id="bTon">TON<small>T#2s</small><div class="tbar"><i id="tbar"></i></div></div><span class="wire s-q0"></span>
+            <div class="outs"><span class="lamp s-q0"></span><span>%Q0.0 Lampe „Paket da“</span></div>
           </div>
-          <div class="fup">
-            <span class="wire" id="w1"></span>
-            <div class="blk" id="bAnd">&amp;<small>UND</small></div>
-            <span class="wire" id="w2"></span>
-            <div class="blk" id="bTon">TON<small>PT = T#2s</small><div class="tbar"><i id="tbar"></i></div></div>
-            <span class="wire" id="w3"></span>
+          <div class="net">
+            <span class="net__nr">NW2</span>
+            <div class="ins"><span class="sig s-in1 is1"><i class="led"></i>%I0.1 Freigabe</span><span class="sig s-nin0 is1"><i class="led"></i><span class="neg">%I0.0</span> kein Paket</span></div>
+            <span class="wire s-q1"></span><div class="blk s-q1">&amp;</div><span class="wire s-q1"></span>
+            <div class="outs"><span class="motor s-q1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/></svg></span><span>%Q0.1 Bandmotor</span></div>
           </div>
-          <div class="io">
-            <div class="io__row out" id="out0"><span class="lamp" id="lamp"></span><span>Lampe „Paket da“<br><span class="io__adr">%Q0.0</span></span></div>
+          <div class="net">
+            <span class="net__nr">NW3</span>
+            <div class="ins"><span class="sig s-in0"><i class="led"></i>%I0.0 Lichtschranke</span></div>
+            <span class="wire s-edge"></span><div class="blk s-edge">P<small>Flanke</small></div><span class="wire s-edge"></span>
+            <div class="blk s-edge">CTU<small>Zähler</small></div><span class="wire"></span>
+            <div class="outs"><span class="cnt" id="spsCnt">0</span><span>%MW10 Paketzähler</span></div>
           </div>
         </div>
-        <div class="belt" id="belt"><div class="beam" id="beam"></div><div class="box" id="box"></div></div>
-        <p class="sps__note">Paket erreicht die Lichtschranke → Freigabe ist da → nach 2 s Verzögerung geht die Lampe an.</p>
+        <div class="belt" id="belt"><div class="beam s-in0"></div><div class="box" id="box"></div></div>
+        <p class="sps__note">Band läuft, bis ein Paket die Lichtschranke erreicht → Band stoppt, Zähler +1 → nach 2 s Lampe an → Paket wird entnommen, Band läuft weiter.</p>
+      </div>
+      <div class="chips">
+        <span class="chip a" style="--d:1100ms; --c:#4fe0a6">Abläufe zerlegen</span>
+        <span class="chip a" style="--d:1220ms; --c:#4fe0a6">In Zuständen denken</span>
+        <span class="chip a" style="--d:1340ms; --c:#4fe0a6">Sonderfälle einplanen</span>
+        <span class="chip a" style="--d:1460ms; --c:#4fe0a6">Erst testen, dann live</span>
       </div>
     </div>
   </section>
 
   <!-- 4 · Elmo -->
-  <section class="scene" id="s-elmo" data-name="Nebenbei" data-dur="12000" data-glow="rgba(170,125,255,.16)">
-    <div class="inner elmo">
-      <div>
-        <div class="kicker a"><b>03</b> · Was ich nebenbei baue</div>
-        <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #b9a8ff 55%, #7f8cff)">Elmo – mein eigener KI-Assistent.</h2>
-        <p class="lead a" style="--d:400ms">Läuft rund um die Uhr, meldet sich per Telegram, kennt meinen Kalender und mein Studium und versteht Sprache. Komplett selbst gebaut, vom Server bis zum Design.</p>
-        <div class="chips">
-          <span class="chip a" style="--d:800ms; --c:#f6a04d">Cloudflare Workers + D1</span>
-          <span class="chip a" style="--d:920ms; --c:#5fb8ff">Telegram-Bot</span>
-          <span class="chip a" style="--d:1040ms; --c:#4fe0a6">Google Kalender &amp; Drive</span>
-          <span class="chip a" style="--d:1160ms; --c:#ff8fa8">Sprache rein &amp; raus</span>
-          <span class="chip a" style="--d:1280ms; --c:#c79bff">OpenAI · Claude</span>
-        </div>
-        <p class="small a" style="--d:1500ms; margin-top:22px">Die Daten im Handy sind Beispieldaten.</p>
+  <section class="scene" id="s-elmo" data-name="Nebenbei" data-dur="16000" data-glow="rgba(170,125,255,.16)">
+    <div class="inner">
+      <div class="kicker a"><b>03</b> · Was ich nebenbei baue</div>
+      <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #b9a8ff 55%, #7f8cff)">Dinge, die wirklich benutzt werden.</h2>
+      <p class="lead a" style="--d:350ms">Eine Auswahl aus meiner Freizeit, alles selbst gebaut, vom Server bis zum Design.</p>
+
+      <div class="bento">
+        <article class="card proj proj--big a" style="--d:600ms; --pc:#b9a8ff" data-proj>
+          <div class="proj__txt">
+            <span class="proj__tag">KI-Assistent</span>
+            <h3>Elmo</h3>
+            <p>Mein persönlicher Assistent: meldet sich per Telegram, kennt Kalender, Mails und Studium, versteht Sprache und plant meinen Tag. Läuft rund um die Uhr.</p>
+            <div class="stack"><span>Cloudflare Workers</span><span>D1</span><span>Telegram</span><span>Google APIs</span><span>OpenAI · Claude</span></div>
+          </div>
+          <div class="mini">
+            <div class="notch"></div>
+            <div class="toasts" id="toasts"></div>
+            <div class="p-greet">
+              <div class="orb" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
+              <div><span>Donnerstag</span><b>Guten Morgen.</b></div>
+            </div>
+            <div class="p-card">
+              <h4>Heute</h4>
+              <div class="p-ev"><time>09:00</time>Vorlesung Mathe 1</div>
+              <div class="p-ev"><time>13:30</time>Lerngruppe Physik</div>
+              <div class="p-ev"><time>19:00</time>Training</div>
+            </div>
+            <div class="p-card p-ring">
+              <svg viewBox="0 0 52 52"><circle class="tr" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22"/></svg>
+              <p><b>Mathe 1</b><br>Klausurreife 68&nbsp;%</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card proj a" style="--d:760ms; --pc:#8fd3ff" data-proj>
+          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>
+          <span class="proj__tag">Uni-App</span>
+          <h3>Studien-Begleiter</h3>
+          <p>Spiegelt die Lernplattform der Hochschule, meldet neue Unterlagen, plant Lernzeiten und sagt, was es in der Mensa gibt.</p>
+        </article>
+
+        <article class="card proj a" style="--d:880ms; --pc:#ffb36b" data-proj>
+          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 12l3-3 2 2 4-4"/></svg></span>
+          <span class="proj__tag">Web-Plattform</span>
+          <h3>Elmo Stage</h3>
+          <p>Präsentationen im Browser: Das Publikum scannt einen QR-Code und bekommt Folien, Umfragen und Quiz live aufs Handy.</p>
+        </article>
+
+        <article class="card proj a" style="--d:1000ms; --pc:#ff8fa8" data-proj>
+          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+          <span class="proj__tag">Desktop-App</span>
+          <h3>Sprachassistent</h3>
+          <p>Weckwort, Sprache rein und raus, steuert den PC. Eine Variante mit eigener Persönlichkeit läuft bei einem Freund.</p>
+        </article>
+
+        <article class="card proj a" style="--d:1120ms; --pc:#4fe0a6" data-proj>
+          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10h2v4h-2"/></svg></span>
+          <span class="proj__tag">Elektrotechnik</span>
+          <h3>Automatisierung</h3>
+          <p>Ablaufsteuerungen mit SPS und TIA Portal aus dem Fachabi, vom Programm bis zur Inbetriebnahme.</p>
+        </article>
+
+        <article class="card proj a" style="--d:1240ms; --pc:#9fe870" data-proj>
+          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg></span>
+          <span class="proj__tag">Server &amp; Daten</span>
+          <h3>Game-Server + Statistik</h3>
+          <p>Minecraft-Server für Freunde betreut, mit automatisch erzeugter Statistik-Website.</p>
+        </article>
+        <article class="card proj a" style="--d:1360ms; --pc:#ffd27a" data-proj>
+          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
+          <span class="proj__tag">Außerdem</span>
+          <div class="skills"><b>3D-Webdesign</b><b>Videoschnitt</b><b>Webdesign</b><b>Docker</b><b>Cloudflare</b><b>n8n</b></div>
+        </article>
       </div>
-      <div class="phone a" style="--d:300ms">
-        <div class="screen">
-          <div class="notch"></div>
-          <div class="toasts" id="toasts"></div>
-          <div class="p-greet">
-            <div class="orb" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
-            <div><span>Donnerstag</span><b>Guten Morgen.</b></div>
-          </div>
-          <div class="p-card">
-            <h4>Heute</h4>
-            <div class="p-ev"><time>09:00</time>Vorlesung Mathe 1</div>
-            <div class="p-ev"><time>13:30</time>Lerngruppe Physik</div>
-            <div class="p-ev"><time>16:00</time>Arbeit</div>
-            <div class="p-ev"><time>19:00</time>Training · Push</div>
-          </div>
-          <div class="p-card p-ring">
-            <svg viewBox="0 0 52 52"><circle class="tr" cx="26" cy="26" r="22"/><circle class="fg" cx="26" cy="26" r="22"/></svg>
-            <p><b>Lernstand Mathe 1</b><br>Bereit für die Klausur: 68&nbsp;%</p>
-          </div>
-          <div class="p-card">
-            <h4>Wetter</h4>
-            <div class="p-ev" style="border:0;padding:0">Ab 15 Uhr Regen. Schirm einpacken.</div>
-          </div>
-        </div>
-      </div>
+      <p class="small a" style="--d:1700ms; margin-top:14px">Die Daten im Handy sind Beispieldaten.</p>
     </div>
   </section>
 
@@ -513,7 +659,7 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
       <div class="kicker a"><b>05</b> · Was ich mitbringe</div>
       <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #ffd8a0 55%, #ff9a6b)">Werkstudent, ab sofort.</h2>
       <div class="facts">
-        <div class="card fact a" style="--d:500ms"><div class="num"><span data-count="10">0</span><small> h</small></div><p>pro Woche, flexibel neben dem Studium, gern auch mal beim Kunden vor Ort.</p></div>
+        <div class="card fact a" style="--d:500ms"><div class="num"><span data-count="10">0</span>–<span data-count="20">0</span><small> h</small></div><p>pro Woche: mindestens 10 Stunden, mit guter Homeoffice-Anbindung auch bis zu 20. Gern auch mal beim Kunden vor Ort.</p></div>
         <div class="card fact a" style="--d:680ms"><div class="num">Hennef</div><p>Ich wohne um die Ecke. Kurze Wege, persönliches Kennenlernen jederzeit.</p></div>
         <div class="card fact a" style="--d:860ms"><div class="num">n8n · KI</div><p>Workflows, KI-Agenten und Schnittstellen, dazu das Ablaufdenken aus der SPS-Welt.</p></div>
       </div>
@@ -522,13 +668,28 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
   </section>
 
   <!-- 7 · Schluss -->
-  <section class="scene" id="s-ende" data-name="Kaffee?" data-dur="0" data-glow="rgba(150,160,255,.16)">
+  <section class="scene" id="s-ende" data-name="Kennenlernen?" data-dur="0" data-glow="rgba(150,160,255,.16)">
     <div class="inner">
-      <div class="orb a" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
-      <h2 class="a grad" style="--d:400ms">Lust auf einen Kaffee in Hennef?</h2>
-      <p class="lead a" style="--d:700ms">Antwortet einfach auf meine Mail. Ich freue mich, von euch zu hören.</p>
-      <div class="sign a" style="--d:1000ms">Lasse</div>
-      <button class="again a" style="--d:1300ms" id="again">↺ Nochmal von vorn</button>
+      <div class="orb a" id="endOrb" aria-hidden="true"><div class="orb__glow"></div><div class="orb__ring"></div><div class="orb__ring2"></div><div class="orb__core"></div></div>
+      <h2 class="a grad" style="--d:400ms">Lust auf ein Kennenlernen?</h2>
+      <p class="lead a" style="--d:700ms">Ein Klick genügt: Eure Nachricht landet sofort per Telegram auf meinem Handy, zugestellt von Elmo.</p>
+
+      <form class="ping card a" style="--d:1000ms" id="ping" autocomplete="off">
+        <div class="ping__fields" id="pingFields">
+          <input name="name" maxlength="80" placeholder="Euer Name (optional)">
+          <input name="kontakt" maxlength="120" placeholder="Wie erreiche ich euch? Mail oder Telefon (optional)">
+          <input name="website" class="hp" tabindex="-1" aria-hidden="true">
+          <button class="send" type="submit" id="pingBtn">Interesse? Hier klicken</button>
+        </div>
+        <div class="ping__done" id="pingDone" hidden>
+          <div class="bubble"><span class="bubble__ic">📬</span><span><b>Elmo · gerade eben</b>Jemand hat auf „Interesse“ geklickt!</span></div>
+          <p><b>Ist angekommen.</b> Mein Handy hat gerade vibriert. Ich melde mich schnell bei euch.</p>
+        </div>
+        <p class="hint" id="pingHint">Oder antwortet einfach auf meine Mail.</p>
+      </form>
+
+      <div class="sign a" style="--d:1300ms">Lasse</div>
+      <button class="again a" style="--d:1500ms" id="again">↺ Nochmal von vorn</button>
     </div>
   </section>
 </main>
@@ -602,7 +763,7 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
   $('#play').onclick = () => setPlaying(!playing);
   $('#again').onclick = () => { setPlaying(true); go(0); };
   addEventListener('keydown', e => {
-    if (e.target.matches('textarea')) return;
+    if (e.target.matches('textarea, input')) return;
     if (e.key === 'ArrowRight') go(cur + 1);
     else if (e.key === 'ArrowLeft') go(cur - 1);
     else if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
@@ -611,7 +772,7 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
   let sx = 0, sy = 0;
   addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
   addEventListener('touchend', e => {
-    if (e.target.closest('textarea, .flow-wrap, .ex')) return;
+    if (e.target.closest('textarea, input, form, .flow-wrap, .ex')) return;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
@@ -633,29 +794,32 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
   /* ======================= Szene 3: SPS ======================= */
   hooks['s-sps'] = {
     enter: async tk => {
-      const box = $('#box'), belt = $('#belt'), set = (id, v) => $(id).classList.toggle('is1', v);
-      let zyklus = 0;
-      const reset = () => { ['#in0', '#beam', '#w1', '#bAnd', '#w2', '#bTon', '#w3', '#lamp'].forEach(id => set(id, false)); set('#w1', true); $('#tbar').style.transition = 'none'; $('#tbar').style.width = '0'; };
-      await sleep(1200);
+      const box = $('#box'), belt = $('#belt'), tb = $('#tbar');
+      const set = (cls, v) => $$('#sps .' + cls).forEach(el => el.classList.toggle('is1', v));
+      let n = 0;
+      const zaehle = () => { n++; $('#spsCount').textContent = n; const c = $('#spsCnt'); c.textContent = n; c.classList.remove('bump'); c.offsetWidth; c.classList.add('bump'); };
+      const lichtschranke = v => { set('s-in0', v); set('s-nin0', !v); set('s-q1', !v); belt.classList.toggle('run', !v); };
+      $('#spsCount').textContent = '0'; $('#spsCnt').textContent = '0';
+      lichtschranke(false); set('s-and1', false); set('s-q0', false); set('s-edge', false);
+      await sleep(1100);
       while (tk === token) {
-        reset(); zyklus++; $('#spsCycle').textContent = 'Zyklus ' + zyklus;
-        box.style.transition = 'none'; box.style.left = '-60px'; box.style.opacity = 1; box.offsetWidth;
-        belt.classList.add('run');
+        // Paket kommt über das Band
+        box.style.transition = 'none'; box.style.left = '-60px'; box.style.opacity = 1; box.style.transform = 'none'; box.offsetWidth;
         const w = belt.clientWidth;
-        box.style.transition = 'left 2.2s linear'; box.style.left = (w * .72 - 54) + 'px';
-        await sleep(2200); if (tk !== token) return;
-        belt.classList.remove('run');
-        set('#beam', true); set('#in0', true);
-        await sleep(250); set('#bAnd', true); set('#w2', true);
-        await sleep(200); set('#bTon', true);
-        const tb = $('#tbar'); tb.offsetWidth; tb.style.transition = 'width 2s linear'; tb.style.width = '100%';
+        box.style.transition = 'left 2.3s linear'; box.style.left = (w * .72 - 54) + 'px';
+        await sleep(2300); if (tk !== token) return;
+        // Lichtschranke belegt: Band stoppt, Flanke zählt, Timer läuft
+        lichtschranke(true); set('s-edge', true); zaehle();
+        await sleep(260); set('s-edge', false); set('s-and1', true);
+        tb.style.transition = 'none'; tb.style.width = '0'; tb.offsetWidth; tb.style.transition = 'width 2s linear'; tb.style.width = '100%';
         await sleep(2000); if (tk !== token) return;
-        set('#w3', true); set('#lamp', true);
-        await sleep(1700); if (tk !== token) return;
-        box.style.transition = 'left .9s cubic-bezier(.5,0,.8,.4), opacity .9s'; box.style.left = (w + 20) + 'px'; belt.classList.add('run');
+        set('s-q0', true);
+        await sleep(1500); if (tk !== token) return;
+        // Paket wird entnommen
+        box.style.transition = 'transform .7s cubic-bezier(.5,0,.6,1), opacity .7s'; box.style.transform = 'translateY(-70px) scale(.8)'; box.style.opacity = 0;
+        await sleep(450);
+        lichtschranke(false); set('s-and1', false); set('s-q0', false); tb.style.transition = 'none'; tb.style.width = '0';
         await sleep(500);
-        reset();
-        await sleep(600);
       }
     }
   };
@@ -670,7 +834,18 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
         ['Elmo · 08:12', 'Stau auf der B8. Fahr am besten 10 Minuten früher los.'],
         ['Elmo · 12:40', 'Neue Datei in „Mathe 1“. Zusammenfassung liegt bereit.']
       ];
-      await sleep(1600);
+      // Scheinwerfer wandert über die Projekte
+      (async () => {
+        const cards = $$('#s-elmo [data-proj]');
+        await sleep(2000);
+        for (let k = 0; tk === token; k = (k + 1) % cards.length) {
+          cards.forEach((c, j) => c.classList.toggle('lit', j === k));
+          const sc = $('#s-elmo'); if (sc.scrollHeight > sc.clientHeight + 4) cards[k].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          await sleep(k === 0 ? 3400 : 1900);
+        }
+        cards.forEach(c => c.classList.remove('lit'));
+      })();
+      await sleep(2600);
       for (const [t, m] of msgs) {
         if (tk !== token) return;
         const el = document.createElement('div');
@@ -898,6 +1073,28 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
     },
     leave: () => { runToken++; busy = false; updateStatus(); }
   };
+
+  /* ======================= Szene 7: Interesse → Telegram ======================= */
+  const PING_URL = 'https://elmo.orb-hq.workers.dev/api/bewerbung/interesse';
+  const ping = $('#ping');
+  ping.addEventListener('focusin', () => setPlaying(false));
+  ping.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = $('#pingBtn'), hint2 = $('#pingHint');
+    if (btn.disabled) return;
+    btn.disabled = true; btn.textContent = 'Wird zugestellt …';
+    const f = new FormData(ping);
+    let ok = false, grund = '';
+    try {
+      const r = await fetch(PING_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(f)), signal: AbortSignal.timeout(15000) });
+      const d = await r.json(); ok = !!d.ok; grund = d.grund || '';
+    } catch { grund = 'Gerade hat es nicht geklappt.'; }
+    if (!ok) { btn.disabled = false; btn.textContent = 'Nochmal versuchen'; hint2.textContent = (grund ? grund + ' ' : '') + 'Antwortet sonst einfach auf meine Mail.'; return; }
+    btn.classList.add('fly');
+    await sleep(700);
+    $('#pingFields').hidden = true; $('#pingDone').hidden = false; hint2.hidden = true;
+    const orb = $('#endOrb'); orb.classList.remove('jubel'); orb.offsetWidth; orb.classList.add('jubel');
+  });
 
   checkServer();
   go(0);
