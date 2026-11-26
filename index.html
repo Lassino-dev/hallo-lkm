@@ -209,7 +209,7 @@ h2 { font-size: clamp(32px, 5vw, 66px); }
 .proj__ic { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 12px; margin-bottom: 12px; background: rgba(255, 255, 255, .05); box-shadow: var(--edge-strong); color: var(--pc); position: relative; }
 .proj__ic svg { width: 18px; height: 18px; filter: drop-shadow(0 0 6px var(--pc)); }
 .proj.lit .proj__ic { animation: pop .6s var(--spring); }
-.proj--big { grid-row: span 3; display: grid; grid-template-columns: 1fr 200px; gap: 18px; align-items: center; }
+.proj--big { grid-row: span 2; display: grid; grid-template-columns: 1fr 200px; gap: 18px; align-items: center; }
 .proj--big h3 { font-size: 34px; }
 .stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; position: relative; }
 .stack span { padding: 5px 9px; border-radius: 999px; font: 400 10.5px/1 var(--mono); color: var(--muted); box-shadow: var(--edge-strong); }
@@ -228,6 +228,56 @@ h2 { font-size: clamp(32px, 5vw, 66px); }
 .skills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-size: 12px; position: relative; }
 .skills span { font: 400 11px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
 .skills b { font-weight: 400; padding: 6px 10px; border-radius: 999px; color: var(--text-2); background: rgba(255, 255, 255, .04); box-shadow: var(--edge-strong); }
+
+/* ---------- Szene 5: Videoschnitt ---------- */
+.vid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 44px; align-items: center; text-align: left; }
+.vid .lead { margin-left: 0; }
+.vid .chips { justify-content: flex-start; }
+#s-video h2 { font-size: clamp(48px, 7vw, 104px); }
+.editor { padding: 0; overflow: hidden; background: #0d0d10; box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 30px 80px rgba(0, 0, 0, .6), 0 0 90px rgba(160, 110, 255, .15); }
+.ed__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; background: #16161a; font: 400 11px/1 var(--mono); color: var(--muted); }
+.ed__bar i { width: 10px; height: 10px; border-radius: 50%; background: #2d2d33; }
+.ed__bar span { margin-left: 10px; }
+.ed__view { display: grid; grid-template-columns: 1fr 150px; gap: 12px; padding: 14px; }
+.ed__frame { position: relative; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #000; }
+.ed__bg { position: absolute; inset: -20%; background: radial-gradient(40% 50% at 30% 40%, rgba(124, 139, 255, .9), transparent 70%), radial-gradient(40% 50% at 70% 60%, rgba(215, 120, 255, .8), transparent 70%), radial-gradient(30% 40% at 50% 90%, rgba(95, 208, 255, .7), transparent 70%), #0a0a12; filter: blur(20px) saturate(1.2); animation: edBg 9s ease-in-out infinite alternate; }
+@keyframes edBg { to { transform: rotate(14deg) scale(1.15); } }
+.ed__title { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.ed__title span { display: block; font-weight: 700; letter-spacing: -.03em; line-height: 1; color: #fff; text-shadow: 0 6px 30px rgba(0, 0, 0, .35); opacity: 0; transform: translateY(30px) scale(.9); filter: blur(8px); }
+.ed__title span:first-child { font-size: clamp(18px, 2.6vw, 34px); }
+.ed__title span:last-child { font-size: clamp(14px, 1.8vw, 22px); font-weight: 300; margin-top: 6px; }
+.ed__title.in span { animation: kinetic .9s var(--spring) both; }
+.ed__title.in span:last-child { animation-delay: .18s; }
+.ed__title.out span { animation: kineticOut .5s cubic-bezier(.6, 0, .8, .2) both; }
+@keyframes kinetic { to { opacity: 1; transform: none; filter: none; } }
+@keyframes kineticOut { from { opacity: 1; transform: none; filter: none; } to { opacity: 0; transform: translateY(-24px) scale(1.08); filter: blur(6px); } }
+.ed__safe { position: absolute; inset: 8%; border: 1px dashed rgba(255, 255, 255, .18); border-radius: 4px; pointer-events: none; }
+.ed__side { display: grid; gap: 8px; align-content: start; font: 400 10.5px/1.2 var(--mono); }
+.ed__prop { display: flex; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 6px; background: #16161a; color: var(--muted); }
+.ed__prop b { font-weight: 400; color: #8fb0ff; }
+.ed__curve { width: 100%; height: 60px; padding: 6px; border-radius: 6px; background: #16161a; overflow: visible; }
+.ed__curve path { fill: none; stroke: #d7a8ff; stroke-width: 1.6; }
+.ed__curve circle { fill: #fff; filter: drop-shadow(0 0 4px #d7a8ff); }
+.ed__tc { display: flex; justify-content: space-between; padding: 0 14px 8px; font: 400 12px/1 var(--mono); color: #ffd27a; }
+.ed__tc span:last-child { color: var(--muted); font-size: 10.5px; }
+.ed__tl { position: relative; padding: 8px 14px 14px 44px; background: #111114; border-top: 1px solid #1f1f24; display: grid; gap: 6px; }
+.trk { position: relative; height: 26px; border-radius: 5px; background: #18181c; }
+.trk--a { height: 34px; }
+.trk__n { position: absolute; left: -32px; top: 50%; transform: translateY(-50%); font: 400 10px var(--mono); color: var(--muted); }
+.clip { position: absolute; top: 2px; bottom: 2px; border-radius: 4px; padding: 0 7px; font: 500 10px/22px var(--sans); color: rgba(255, 255, 255, .92); white-space: nowrap; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
+.c-a { background: linear-gradient(180deg, #5964d8, #3d46a8); }
+.c-b { background: linear-gradient(180deg, #2fa38a, #1f7a66); }
+.c-fx { background: linear-gradient(180deg, #a35fd8, #7a3fab); }
+.kf { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; background: #ffd27a; transform: rotate(45deg); box-shadow: 0 0 6px #ffd27a; z-index: 2; }
+.wave { position: absolute; inset: 3px; border-radius: 4px; background: rgba(79, 224, 166, .08); display: flex; align-items: center; gap: 2px; padding: 0 4px; overflow: hidden; }
+.wave i { flex: 1; min-width: 2px; border-radius: 2px; background: #4fe0a6; opacity: .75; }
+.ed__head { position: absolute; top: 2px; bottom: 6px; left: 44px; width: 2px; background: #ff5b6b; box-shadow: 0 0 10px #ff5b6b; z-index: 3; }
+.ed__head::before { content: ""; position: absolute; top: -2px; left: -5px; border: 6px solid transparent; border-top: 8px solid #ff5b6b; }
+
+/* n8n: seit-Plakette */
+.since { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; padding: 10px 18px 10px 10px; border-radius: 999px; background: linear-gradient(120deg, rgba(255, 109, 138, .16), rgba(255, 179, 107, .12)); box-shadow: inset 0 0 0 1px rgba(255, 140, 150, .35), 0 0 40px rgba(255, 109, 138, .15); --an: pop; }
+.since b { display: grid; place-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: linear-gradient(120deg, #ff6d8a, #ffb36b); color: #fff; font-weight: 700; font-size: 15px; letter-spacing: .02em; }
+.since span { font-size: 14px; color: var(--text-2); text-align: left; line-height: 1.35; }
 
 /* ---------- Szene 2: Zeitleiste ---------- */
 .me { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; text-align: left; }
@@ -413,6 +463,10 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
   .scene { padding: 76px 18px 100px; justify-content: flex-start; }
   .scene > .inner { margin-top: auto; margin-bottom: auto; }
   .me { grid-template-columns: 1fr; gap: 30px; }
+  .vid { grid-template-columns: 1fr; gap: 26px; }
+  .ed__view { grid-template-columns: 1fr; }
+  .ed__side { grid-template-columns: 1fr 1fr; }
+  .ed__curve { display: none; }
   .bento { grid-template-columns: 1fr; }
   .proj--big { grid-row: auto; grid-template-columns: 1fr; }
   .mini { width: 220px; justify-self: center; }
@@ -485,7 +539,8 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
         <li class="a" style="--d:900ms; --an: slideL"><span class="tl__dot"></span><b>Gesamtschule Hennef</b><span>Hier aufgewachsen, hier geblieben.</span></li>
         <li class="a" style="--d:1300ms; --an: slideL"><span class="tl__dot"></span><b>Fachabitur Elektrotechnik</b><span>Carl-Reuther-Berufskolleg Hennef, Schwerpunkt Automatisierung: SPS-Programmierung mit TIA Portal.</span></li>
         <li class="a" style="--d:1700ms; --an: slideL"><span class="tl__dot"></span><b>Elektrotechnik-Studium</b><span>Hochschule Bonn-Rhein-Sieg, seit dem Wintersemester 2026/27.</span></li>
-        <li class="a is-now" style="--d:2100ms; --an: slideL"><span class="tl__dot"></span><b>Nebenbei: eigene Projekte</b><span>KI-Assistenten, Automatisierungen, Web-Apps. Ein paar davon gleich.</span></li>
+        <li class="a" style="--d:2100ms; --an: slideL"><span class="tl__dot"></span><b>Dezember 2025: eigener n8n-Server</b><span>Erster eigener VPS mit n8n. Seitdem baue ich Workflows mit KI.</span></li>
+        <li class="a is-now" style="--d:2500ms; --an: slideL"><span class="tl__dot"></span><b>Nebenbei: eigene Projekte</b><span>KI-Assistenten, Automatisierungen, Web-Apps. Ein paar davon gleich.</span></li>
       </ol>
     </div>
   </section>
@@ -582,13 +637,6 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
           <p>Präsentationen im Browser: Das Publikum scannt einen QR-Code und bekommt Folien, Umfragen und Quiz live aufs Handy.</p>
         </article>
 
-        <article class="card proj a" style="--d:1000ms; --pc:#ff8fa8" data-proj>
-          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-          <span class="proj__tag">Desktop-App</span>
-          <h3>Sprachassistent</h3>
-          <p>Weckwort, Sprache rein und raus, steuert den PC. Eine Variante mit eigener Persönlichkeit läuft bei einem Freund.</p>
-        </article>
-
         <article class="card proj a" style="--d:1120ms; --pc:#4fe0a6" data-proj>
           <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10v4M11 10v4M15 10h2v4h-2"/></svg></span>
           <span class="proj__tag">Elektrotechnik</span>
@@ -596,28 +644,68 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
           <p>Ablaufsteuerungen mit SPS und TIA Portal aus dem Fachabi, vom Programm bis zur Inbetriebnahme.</p>
         </article>
 
-        <article class="card proj a" style="--d:1240ms; --pc:#9fe870" data-proj>
-          <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 12l9-5M12 12v10M12 12L3 7"/></svg></span>
-          <span class="proj__tag">Server &amp; Daten</span>
-          <h3>Game-Server + Statistik</h3>
-          <p>Minecraft-Server für Freunde betreut, mit automatisch erzeugter Statistik-Website.</p>
-        </article>
         <article class="card proj a" style="--d:1360ms; --pc:#ffd27a" data-proj>
           <span class="proj__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
           <span class="proj__tag">Außerdem</span>
-          <div class="skills"><b>3D-Webdesign</b><b>Videoschnitt</b><b>Webdesign</b><b>Docker</b><b>Cloudflare</b><b>n8n</b></div>
+          <div class="skills"><b>3D-Webdesign</b><b>Webdesign</b><b>Docker</b><b>Cloudflare</b><b>n8n</b></div>
         </article>
       </div>
       <p class="small a" style="--d:1700ms; margin-top:14px">Die Daten im Handy sind Beispieldaten.</p>
+    </div>
+  </section>
+  <!-- Videoschnitt -->
+  <section class="scene" id="s-video" data-name="Videoschnitt" data-dur="11000" data-glow="rgba(160,110,255,.18)">
+    <div class="inner vid">
+      <div>
+        <div class="kicker a"><b>04</b> · Mein erstes Handwerk</div>
+        <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 5%, #d7a8ff 45%, #7c8bff 75%, #5fd0ff)">Videoschnitt.</h2>
+        <p class="lead a" style="--d:400ms">Lange bevor ich Workflows gebaut habe, habe ich Videos geschnitten, und damit früher auch schon mein eigenes Geld verdient. Premiere Pro und After Effects kenne ich in- und auswendig.</p>
+        <div class="chips">
+          <span class="chip a" style="--d:800ms; --c:#b9a8ff">Premiere Pro</span>
+          <span class="chip a" style="--d:900ms; --c:#d7a8ff">After Effects</span>
+          <span class="chip a" style="--d:1000ms; --c:#5fd0ff">Schnitt &amp; Storytelling</span>
+          <span class="chip a" style="--d:1100ms; --c:#ff8fa8">Motion Design</span>
+          <span class="chip a" style="--d:1200ms; --c:#ffc36b">Color &amp; Sound</span>
+          <span class="chip a" style="--d:1300ms; --c:#4fe0a6">Reels &amp; Social Media</span>
+        </div>
+        <p class="small a" style="--d:1500ms; margin-top:18px">Ihr seid auf Social Media aktiv. Da helfe ich gern auch bei Reels und Clips mit.</p>
+      </div>
+
+      <div class="editor card a" style="--d:500ms; --an: pop" id="editor">
+        <div class="ed__bar"><i></i><i></i><i></i><span>clip_lkm_final_v3.prproj</span></div>
+        <div class="ed__view">
+          <div class="ed__frame" id="edFrame">
+            <div class="ed__bg"></div>
+            <div class="ed__title" id="edTitle"><span>Automatisierung</span><span>fürs Handwerk</span></div>
+            <div class="ed__safe"></div>
+          </div>
+          <div class="ed__side">
+            <div class="ed__prop"><span>Position</span><b id="edPos">960, 540</b></div>
+            <div class="ed__prop"><span>Skalierung</span><b id="edScale">100 %</b></div>
+            <div class="ed__prop"><span>Deckkraft</span><b id="edOp">100 %</b></div>
+            <div class="ed__prop"><span>Easing</span><b>Bézier</b></div>
+            <svg class="ed__curve" viewBox="0 0 100 50"><path d="M2 48 C 40 48, 45 2, 98 2"/><circle id="edDot" r="3" cx="2" cy="48"/></svg>
+          </div>
+        </div>
+        <div class="ed__tc"><span id="edTc">00:00:00:00</span><span>25 fps · 1920×1080</span></div>
+        <div class="ed__tl" id="edTl">
+          <div class="ed__head" id="edHead"></div>
+          <div class="trk"><span class="trk__n">V3</span><div class="clip c-fx" style="left:30%;width:22%">Titel-Animation</div><div class="kf" style="left:31%"></div><div class="kf" style="left:40%"></div><div class="kf" style="left:51%"></div></div>
+          <div class="trk"><span class="trk__n">V2</span><div class="clip c-b" style="left:8%;width:20%">B-Roll</div><div class="clip c-b" style="left:56%;width:26%">Detail</div></div>
+          <div class="trk"><span class="trk__n">V1</span><div class="clip c-a" style="left:0;width:34%">Intro</div><div class="clip c-a" style="left:34%;width:31%">Interview</div><div class="clip c-a" style="left:65%;width:35%">Outro</div></div>
+          <div class="trk trk--a"><span class="trk__n">A1</span><div class="wave" id="edWave"></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- 5 · n8n -->
   <section class="scene" id="s-n8n" data-name="Für euch" data-dur="0" data-glow="rgba(255,109,138,.15)">
     <div class="inner">
-      <div class="kicker a"><b>04</b> · Für euch gebaut · n8n</div>
+      <div class="kicker a"><b>05</b> · Für euch gebaut · n8n</div>
       <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #ffb0c0 50%, #ff6d8a)">Ein Anfrage-Assistent für Handwerker.</h2>
       <p class="lead a" style="--d:400ms; max-width:760px">Eine Kundenanfrage kommt rein. Die KI erkennt Gewerk und Dringlichkeit, schreibt einen Antwortentwurf, und bei einem Notfall wird sofort der Chef informiert. Das läuft gerade live auf meinem n8n.</p>
+      <div class="since a" style="--d:550ms"><b>seit Dez. 2025</b><span>arbeite ich mit n8n,<br>auf meinem eigenen Server.</span></div>
 
       <div class="flow-wrap a" style="--d:700ms" id="flowWrap">
         <div class="flow" id="flow">
@@ -656,12 +744,12 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
   <!-- 6 · Was ich mitbringe -->
   <section class="scene" id="s-mit" data-name="Was ich mitbringe" data-dur="8500" data-glow="rgba(255,180,100,.14)">
     <div class="inner">
-      <div class="kicker a"><b>05</b> · Was ich mitbringe</div>
+      <div class="kicker a"><b>06</b> · Was ich mitbringe</div>
       <h2 class="a grad" style="--d:150ms; --g: linear-gradient(120deg, #ffffff 10%, #ffd8a0 55%, #ff9a6b)">Werkstudent, ab sofort.</h2>
       <div class="facts">
         <div class="card fact a" style="--d:500ms"><div class="num"><span data-count="10">0</span>–<span data-count="20">0</span><small> h</small></div><p>pro Woche: mindestens 10 Stunden, mit guter Homeoffice-Anbindung auch bis zu 20. Gern auch mal beim Kunden vor Ort.</p></div>
         <div class="card fact a" style="--d:680ms"><div class="num">Hennef</div><p>Ich wohne um die Ecke. Kurze Wege, persönliches Kennenlernen jederzeit.</p></div>
-        <div class="card fact a" style="--d:860ms"><div class="num">n8n · KI</div><p>Workflows, KI-Agenten und Schnittstellen, dazu das Ablaufdenken aus der SPS-Welt.</p></div>
+        <div class="card fact a" style="--d:860ms"><div class="num">n8n <small>seit 2025</small></div><p>Workflows, KI-Agenten und Schnittstellen, dazu das Ablaufdenken aus der SPS-Welt und ein Auge für Video und Design.</p></div>
       </div>
       <p class="lead a" style="--d:1200ms">Ich lerne schnell, baue gern Dinge, die wirklich benutzt werden, und habe Lust, das bei euch im Team zu machen.</p>
     </div>
@@ -856,6 +944,37 @@ textarea:focus { box-shadow: inset 0 0 0 1px rgba(255, 109, 138, .6), 0 0 0 4px 
       }
     },
     leave: () => { $('#toasts').innerHTML = ''; }
+  };
+
+  /* ======================= Szene 5: Schnitt-Programm ======================= */
+  const wave = $('#edWave');
+  for (let k = 0; k < 90; k++) { const i = document.createElement('i'); i.style.height = (18 + Math.abs(Math.sin(k * .37) * 50 + Math.sin(k * 1.7) * 22)) + '%'; wave.appendChild(i); }
+  hooks['s-video'] = {
+    enter: tk => {
+      const head = $('#edHead'), tl = $('#edTl'), title = $('#edTitle'), dot = $('#edDot');
+      const DAUER = 8000, t0v = performance.now();
+      let zustand = '';
+      const frame = now => {
+        if (tk !== token) return;
+        const p = ((now - t0v) % DAUER) / DAUER;
+        const w = tl.clientWidth - 44 - 14;
+        head.style.left = (44 + p * w) + 'px';
+        const sek = p * 32, f = Math.floor((sek % 1) * 25);
+        $('#edTc').textContent = `00:00:${String(Math.floor(sek)).padStart(2, '0')}:${String(f).padStart(2, '0')}`;
+        // Titel-Animation sitzt auf V3 zwischen 30 % und 52 %
+        const imTitel = p > .30 && p < .52;
+        const neu = imTitel ? 'in' : (p >= .52 && p < .56 ? 'out' : '');
+        if (neu !== zustand) { title.className = 'ed__title' + (neu ? ' ' + neu : ''); zustand = neu; }
+        const q = imTitel ? Math.min(1, (p - .30) / .1) : (p >= .52 ? 1 : 0);
+        const e = q < .5 ? 4 * q * q * q : 1 - Math.pow(-2 * q + 2, 3) / 2;
+        $('#edScale').textContent = Math.round(90 + e * 10) + ' %';
+        $('#edOp').textContent = Math.round(e * 100) + ' %';
+        $('#edPos').textContent = `960, ${Math.round(570 - e * 30)}`;
+        dot.setAttribute('cx', 2 + q * 96); dot.setAttribute('cy', 48 - e * 46);
+        requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    }
   };
 
   /* ======================= Szene 6: Zahlen ======================= */
